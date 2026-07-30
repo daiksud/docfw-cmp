@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Starlight build flow</title>
+  <desc id="desc">MDX content flows through Astro and Starlight into static HTML.</desc>
+  <rect width="960" height="360" rx="28" fill="#f4edff"/>
+  <g font-family="system-ui,sans-serif" font-size="30" font-weight="700" text-anchor="middle">
+    <rect x="60" y="115" width="220" height="120" rx="18" fill="#fff" stroke="#6d28d9" stroke-width="5"/>
+    <text x="170" y="185" fill="#351066">MDX content</text>
+    <rect x="370" y="115" width="220" height="120" rx="18" fill="#6d28d9"/>
+    <text x="480" y="185" fill="#fff">Starlight</text>
+    <rect x="680" y="115" width="220" height="120" rx="18" fill="#fff" stroke="#6d28d9" stroke-width="5"/>
+    <text x="790" y="185" fill="#351066">Static HTML</text>
+  </g>
+  <g fill="none" stroke="#a66cff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M295 175h55"/>
+    <path d="m335 155 20 20-20 20"/>
+    <path d="M605 175h55"/>
+    <path d="m645 155 20 20-20 20"/>
+  </g>
+</svg>

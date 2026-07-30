@@ -1,0 +1,30 @@
+---
+title: MDX と MDC
+description: Starlight MDX への Astro コンポーネント埋め込みと MDC の結果。
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import Counter from '../../../../components/Counter.astro'
+
+Starlight では追加のプロジェクト設定なしに MDX を使えます。Starlight の
+コンポーネント、Astro コンポーネント、導入済み UI フレームワークの
+コンポーネントを読み込めます。
+
+<Aside type="tip" title="MDX から描画">
+  これは Starlight 組み込みの `Aside` コンポーネントです。
+</Aside>
+
+## インタラクティブな Astro コンポーネント
+
+下のコンポーネントは小さなクライアントスクリプトを配信し、ブラウザで状態を
+保持します。
+
+<Counter label="クリック回数" />
+
+## MDC
+
+`::alert` などの MDC は Nuxt Content の Markdown Components 記法です。
+Starlight は MDC を解釈しません。代わりに MDX、Starlight の Markdown
+directive、または Markdoc を使います。
