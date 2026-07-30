@@ -29,15 +29,10 @@ jobs:
             output: .output/public
           - framework: starlight
             output: dist
+          - framework: docusaurus
+            output: build
           - framework: vitepress
             output: .vitepress/dist
-          # Add future frameworks here as they're built, e.g.:
-          # - framework: fumadocs
-          #   output: out
-          # - framework: docusaurus
-          #   output: build
-          # - framework: vitepress
-          #   output: .vitepress/dist
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

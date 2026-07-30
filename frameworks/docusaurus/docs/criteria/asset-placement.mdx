@@ -1,0 +1,20 @@
+---
+title: Asset Placement
+sidebar_position: 100
+description: Co-located bundled assets and stable static-directory files under a locale base URL.
+criteria: asset-placement
+---
+
+# Asset placement
+
+**Result: native.** Docusaurus supports two useful models:
+
+- `docs/criteria/demo-asset.svg` is referenced relatively and handled by the
+  module bundler.
+- `static/img/docusaurus-demo.svg` is copied byte-for-byte to the locale build.
+
+![A public asset copied from static/img](/img/docusaurus-demo.svg)
+
+Co-located files move with their document and can be fingerprinted. Static
+files keep predictable names, which is useful for downloads and external
+references but puts cache invalidation and optimization on the author.

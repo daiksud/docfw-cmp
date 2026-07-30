@@ -1,0 +1,19 @@
+---
+title: Image Optimization
+sidebar_position: 90
+description: Asset bundling and hashing without an automatic responsive-image pipeline in core.
+criteria: image-optimization
+---
+
+# Image optimization
+
+**Result: partial.** Imported or Markdown-relative assets pass through the
+bundler and may receive content hashes. Files in `static/` are copied unchanged.
+Docusaurus core does not automatically resize every image, emit responsive
+`srcset` variants, or convert it to modern formats.
+
+![A co-located asset processed from the docs directory](./demo-asset.svg)
+
+The SVG above is co-located with this document. It demonstrates build-aware
+asset handling, not raster compression. Projects that need responsive image
+generation must add and maintain an image plugin or a separate asset pipeline.

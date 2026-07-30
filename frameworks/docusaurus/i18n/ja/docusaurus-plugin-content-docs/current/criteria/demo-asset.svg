@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-labelledby="title desc">
+  <title id="title">Docusaurus 文書と同居するアセット</title>
+  <desc id="desc">文書と隣接するアセットが一緒にバンドラーへ入る図です。</desc>
+  <rect width="640" height="180" rx="20" fill="#eef4ff"/>
+  <rect x="42" y="42" width="150" height="96" rx="12" fill="#fff" stroke="#2456a6" stroke-width="4"/>
+  <text x="70" y="100" fill="#2456a6" font-family="system-ui,sans-serif" font-size="28" font-weight="700">MDX</text>
+  <path d="M212 90h90" stroke="#2456a6" stroke-width="6"/>
+  <path d="m290 76 18 14-18 14" fill="none" stroke="#2456a6" stroke-width="6"/>
+  <rect x="328" y="42" width="264" height="96" rx="12" fill="#2456a6"/>
+  <text x="374" y="100" fill="#fff" font-family="system-ui,sans-serif" font-size="28" font-weight="700">Bundled asset</text>
+</svg>

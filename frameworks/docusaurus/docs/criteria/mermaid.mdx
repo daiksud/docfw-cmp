@@ -1,0 +1,29 @@
+---
+title: Mermaid Diagrams
+sidebar_position: 40
+description: Mermaid flowchart and sequence diagrams through the official Docusaurus theme.
+criteria: mermaid
+---
+
+# Mermaid diagrams
+
+**Result: official theme integration.** `@docusaurus/theme-mermaid` 3.10.2 and
+`markdown.mermaid: true` turn Mermaid code fences into diagrams.
+
+```mermaid
+flowchart LR
+  MDX[MDX source] --> Build[Docusaurus build]
+  Build --> HTML[Static HTML]
+  Build --> Index[Local search index]
+```
+
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant StaticHost
+  Browser->>StaticHost: GET /en/criteria/mermaid/
+  StaticHost-->>Browser: prerendered HTML + assets
+```
+
+Mermaid is maintained as an official Docusaurus theme package, but diagram
+rendering remains a client-side enhancement and adds Mermaid to the bundle.
