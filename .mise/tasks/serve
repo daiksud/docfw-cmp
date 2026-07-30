@@ -13,4 +13,4 @@ if [[ ! -f "$preview_root/index.html" || ! -f "$preview_root/docfw-cmp/index.htm
   exit 1
 fi
 
-exec python -m http.server "${PORT:-3000}" --bind "${HOST:-127.0.0.1}" --directory "$preview_root"
+exec bun --bun scripts/serve.ts

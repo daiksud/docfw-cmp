@@ -47,14 +47,9 @@ jobs:
         with:
           bun-version: 1.3.14
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.12.0
-
       - name: Install dependencies
         working-directory: frameworks/${{ matrix.framework }}
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
 
       - name: Build
         working-directory: frameworks/${{ matrix.framework }}

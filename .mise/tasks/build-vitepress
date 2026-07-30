@@ -6,5 +6,5 @@ set -euo pipefail
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo_root/frameworks/vitepress"
 
-bun install --frozen-lockfile
+bun install --frozen-lockfile --ignore-scripts
 bun run build
