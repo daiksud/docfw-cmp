@@ -6,9 +6,9 @@ description: Install, develop, build, and preview this VitePress site with Bun.
 
 # Running Locally
 
-Run these commands from `frameworks/vitepress`. The prerequisites are
-Node.js 22.12.0 or later and [Bun](https://bun.sh/). From the repository root,
-`mise install` installs the pinned versions used by this project.
+Run these commands from `frameworks/vitepress`. The prerequisite is
+[Bun](https://bun.sh/) 1.3.14 or later. From the repository root, `mise
+install` installs the pinned version used by this project.
 
 ## Install dependencies
 
@@ -34,7 +34,8 @@ bun run build
 bun run preview
 ```
 
-These scripts run `vitepress build .` and `vitepress preview .`.
+These scripts run `bun --bun vitepress build .` and `bun --bun vitepress
+preview .`.
 `bun run build` writes static files to `.vitepress/dist`. Preview normally
 serves the English site at
 `http://localhost:4173/docfw-cmp/vitepress/en/`.

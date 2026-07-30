@@ -90,9 +90,10 @@ commits through 2026-07-10 and 2026 alpha releases. The roughly 1.5-year v2
 prerelease and slow stable cadence are release-planning concerns, not evidence
 that the project is abandoned. This sample deliberately pins
 `2.0.0-alpha.18`; its static build succeeds at this snapshot, but it remains a
-prerelease rather than the stable channel. VitePress v2 officially requires
-Node.js 22 or later; the repository pins Node.js 22.12.0 for its build
-environment.
+prerelease rather than the stable channel. VitePress v2's official runtime
+requirement names Node.js 22 or later. This repository instead forces the CLI
+onto Bun 1.3.14 and treats its successful static build as project-level
+compatibility evidence, not an upstream support declaration.
 
 ### Mermaid integration
 

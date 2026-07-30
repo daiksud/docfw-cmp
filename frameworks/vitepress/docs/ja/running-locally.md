@@ -15,7 +15,9 @@ bun run build
 bun run preview
 ```
 
-これらのスクリプトはそれぞれ `vitepress dev .`、`vitepress build .`、`vitepress preview .` を実行します。
+これらのスクリプトはそれぞれ `bun --bun vitepress dev .`、`bun --bun vitepress
+build .`、`bun --bun vitepress preview .` を実行し、JavaScript ランタイムを Bun に
+固定します。
 
 `dev` は開発サーバーを起動します。サイトの `base` は `/docfw-cmp/vitepress/` なので、端末に表示される URL でもこのパスを含む `http://localhost:5173/docfw-cmp/vitepress/` を開きます。ポートが使用中なら表示されたポートを使ってください。
 

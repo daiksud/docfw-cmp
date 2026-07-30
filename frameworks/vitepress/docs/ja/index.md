@@ -1,27 +1,36 @@
 ---
-title: 概要
+layout: home
+title: VitePress 比較
 order: 1
-description: VitePress で構築する日本語ドキュメントサイトの評価項目一覧です。
+description: ドキュメントフレームワークの機能を実際に評価する、日英対応の VitePress サイトです。
+hero:
+  name: VitePress 比較
+  text: Vite と Vue で進めるドキュメント評価
+  tagline: 単なる機能表ではなく、Vite、Vue、Markdown で構築した日英対応の実動 VitePress サイトです。
+  actions:
+    - theme: brand
+      text: 評価項目を見る
+      link: /ja/criteria/
+    - theme: alt
+      text: 実践評価を読む
+      link: /ja/assessment/
+    - theme: alt
+      text: ローカルで動かす
+      link: /ja/running-locally/
+  image:
+    src: /vitepress-logo-large.svg
+    alt: VitePress 比較
+features:
+  - icon: 🌐
+    title: 日本語と英語
+    details: 対応するパスを維持したまま切り替えられる、2つの言語ツリーです。
+  - icon: 🔎
+    title: ローカル検索
+    details: MiniSearch により、生成済みサイト内で全文検索できます。
+  - icon: 🌓
+    title: テーマ対応
+    details: VitePress の外観コントロールでライト・ダーク表示を確認できます。
+  - icon: ⚡
+    title: 静的配信
+    details: 専用のベースパス以下へディレクトリ形式の HTML を出力します。
 ---
-
-# VitePress の比較
-
-このサイトは、VitePress の標準機能と、明示的に追加したプラグインの境界を日本語で確認するための実装です。各評価は設定済みのサイトで再現できる最小の例に絞っています。
-
-![公開ディレクトリーの VitePress デモ画像](/assets/vitepress-demo.svg)
-
-## 読み始める
-
-- 実運用を想定した[評価](/ja/assessment)を読む
-- [ローカルで実行する](/ja/running-locally)
-- [評価項目と対応表](/ja/criteria/)
-- [Markdown と GFM](/ja/criteria/gfm)
-- [静的サイト生成](/ja/criteria/ssg)
-
-## この実装の前提
-
-VitePress は Vite を基盤に、Markdown を Vue コンポーネントとして扱います。ここでの Mermaid と自動サイドバーは標準機能ではなく、設定済みプラグインによる追加機能です。一方、ローカル検索、国際化、外観切替、静的生成は VitePress の設定で提供されます。
-
-::: tip 次に確認すること
-まず [評価項目の対応表](/ja/criteria/) を開き、`標準`、`プラグイン`、`代替`、`部分対応`、`非対応` の意味を各ページで確認してください。
-:::

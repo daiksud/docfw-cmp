@@ -1,44 +1,36 @@
 ---
-title: Overview
+layout: home
+title: VitePress comparison
 order: 1
-description: A live VitePress comparison site for documentation-framework criteria.
+description: A working bilingual VitePress site used to evaluate documentation-framework capabilities in practice.
+hero:
+  name: VitePress comparison
+  text: Vite & Vue Powered Documentation Evaluation
+  tagline: A working bilingual VitePress site built with Vite, Vue, and Markdown—not a feature checklist alone.
+  actions:
+    - theme: brand
+      text: Explore the criteria
+      link: /en/criteria/
+    - theme: alt
+      text: Read the assessment
+      link: /en/assessment/
+    - theme: alt
+      text: Run locally
+      link: /en/running-locally/
+  image:
+    src: /vitepress-logo-large.svg
+    alt: VitePress comparison
+features:
+  - icon: 🌐
+    title: English and Japanese
+    details: Authored locale trees with a path-preserving language switch.
+  - icon: 🔎
+    title: Local search
+    details: MiniSearch keeps full-text discovery inside the generated site.
+  - icon: 🌓
+    title: Theme-ready
+    details: VitePress appearance controls demonstrate light and dark modes.
+  - icon: ⚡
+    title: Static delivery
+    details: Directory-style HTML is generated beneath an isolated base path.
 ---
-
-# VitePress
-
-This is the VitePress chapter of DocFW Comparison. It uses VitePress's default
-theme, Vue-powered Markdown, and a static build to evaluate practical
-documentation features rather than just list them.
-
-VitePress combines [Vite](https://vite.dev/) with Vue and Markdown. This
-instance has locale-prefixed content, local search, MathJax, Mermaid, and a
-sidebar plugin; the individual pages distinguish framework features from
-project-added plugins.
-
-## Criteria at a glance
-
-| Criterion | Classification | Demonstration |
-| --- | --- | --- |
-| [GFM](/en/criteria/gfm) | Partial | Alerts, tables, strikethrough, and autolinks; task markers are plain text |
-| [Markdown extensions](/en/criteria/markdown-extensions) | Built-in + Plugin | Shiki, containers, MathJax, and footnotes |
-| [MDX and MDC](/en/criteria/mdx-mdc) | Unsupported / Alternative | Vue components in Markdown |
-| [Mermaid](/en/criteria/mermaid) | Plugin | Flowchart, sequence, and Gantt diagrams |
-| [Sidebar generation](/en/criteria/sidebar-generation) | Plugin | `vitepress-sidebar` over native manual navigation |
-| [Search](/en/criteria/search) | Built-in | Local MiniSearch index |
-| [i18n](/en/criteria/i18n) | Built-in | `/en/` and `/ja/` locales |
-| [Dark mode](/en/criteria/dark-mode) | Built-in | Default-theme appearance control |
-| [Image optimization](/en/criteria/image-optimization) | Partial | Hashing/inlining, not image transformation |
-| [Asset placement](/en/criteria/asset-placement) | Built-in | Public and co-located SVGs |
-| [Static site generation](/en/criteria/ssg) | Built-in | Static HTML and local build-time data |
-| [Docs directory](/en/criteria/docs-directory) | Built-in | Configurable source root and routes |
-| [Repository complexity](/en/criteria/repo-complexity) | Moderate | A diagram of this site's moving parts |
-| [Customization](/en/criteria/customization) | Built-in | CSS variables and custom classes |
-| [Documentation richness](/en/criteria/documentation-richness) | Built-in | Official guides and reference material |
-
-## Start here
-
-- Read the practical [assessment](/en/assessment).
-- Read the complete [criteria index](/en/criteria/).
-- Follow [Running locally](/en/running-locally) to serve this exact site.
-- Consult the [official VitePress documentation](https://vitepress.dev/) for
-  installation, configuration, and theme reference.

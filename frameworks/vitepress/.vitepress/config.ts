@@ -154,8 +154,6 @@ const config = withSidebar(
         fontFamily: 'var(--vp-font-family-base)'
       },
       themeConfig: {
-        siteTitle: 'docfw-cmp',
-        logoLink: { link: '/docfw-cmp/', target: '_self' },
         outline: {
           level: [2, 3],
           label: 'On this page'
@@ -200,8 +198,6 @@ const config = withSidebar(
           title: 'DocFW Comparison',
           description: 'A bilingual comparison of documentation frameworks.',
           themeConfig: {
-            siteTitle: 'docfw-cmp',
-            logoLink: { link: '/docfw-cmp/', target: '_self' },
             outline: {
               level: [2, 3],
               label: 'On this page'
@@ -234,8 +230,6 @@ const config = withSidebar(
           title: 'DocFW 比較',
           description: 'ドキュメントフレームワークを比較するバイリンガルサイトです。',
           themeConfig: {
-            siteTitle: 'docfw-cmp',
-            logoLink: { link: '/docfw-cmp/', target: '_self' },
             outline: {
               level: [2, 3],
               label: 'このページの内容'

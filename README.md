@@ -16,12 +16,14 @@ that apply the same criteria to each framework.
 Future targets are Fumadocs, Docus, Nuxt UI, Starlight, and Docusaurus. Their
 directories are added as their sample sites are implemented.
 
-Every implemented sample uses `docfw-cmp` as its top-left brand and links that
-brand to the project hub. Each also includes a practical assessment page that
-separates hands-on observations from dated, externally verifiable facts.
+Every sample is kept as close to its framework's stock output as possible: it
+adds no navigation chrome the framework does not ship itself, so each site is
+a plain documentation site rather than a customized one. Each also includes a
+practical assessment page that separates hands-on observations from dated,
+externally verifiable facts.
 
-Nextra and VitePress intentionally publish the same directory-style route
-set. For example, the corresponding GFM pages are
+Every sample intentionally publishes the same directory-style route set. For
+example, the corresponding GFM pages are
 `/docfw-cmp/nextra/en/criteria/gfm/` and
 `/docfw-cmp/vitepress/en/criteria/gfm/`; changing only the framework segment
 switches between implementations while keeping the language and item fixed.
