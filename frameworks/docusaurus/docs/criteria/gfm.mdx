@@ -1,0 +1,29 @@
+---
+title: GFM Compatibility (Alerts)
+sidebar_position: 10
+description: GFM tables, tasks, strikethrough, autolinks, and the GitHub-alert boundary.
+criteria: gfm
+---
+
+# GFM compatibility
+
+**Result: partial, native.** Docusaurus enables common GitHub Flavored Markdown
+features such as tables, task lists, strikethrough, and autolinks.
+
+| Syntax | Rendered result |
+| --- | --- |
+| `~~removed~~` | ~~removed~~ |
+| bare URL | https://docusaurus.io |
+
+- [x] Static route generated
+- [ ] External search service required (it is not)
+
+GitHub's `[!NOTE]` blockquote alert syntax is not the documented Docusaurus
+admonition API. Docusaurus uses containers instead:
+
+:::note Native Docusaurus admonition
+This callout is authored with `:::note`, not GitHub alert syntax.
+:::
+
+For repositories whose Markdown must render identically on GitHub and in the
+site, this alert difference requires an authoring convention or a remark plugin.

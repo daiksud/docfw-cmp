@@ -14,6 +14,7 @@ frameworks=(
   docus
   nuxt-ui
   starlight
+  docusaurus
   vitepress
 )
 
@@ -23,6 +24,7 @@ labels=(
   Docus
   "Nuxt UI"
   Starlight
+  Docusaurus
   VitePress
 )
 
@@ -230,6 +232,7 @@ mkdir -p \
   "$site_root/docus" \
   "$site_root/nuxt-ui" \
   "$site_root/starlight" \
+  "$site_root/docusaurus" \
   "$site_root/vitepress"
 cp -R landing/. "$site_root/"
 cp -R frameworks/nextra/out/. "$site_root/nextra/"
@@ -237,6 +240,7 @@ cp -R frameworks/fumadocs/out/. "$site_root/fumadocs/"
 cp -R frameworks/docus/.output/public/. "$site_root/docus/"
 cp -R frameworks/nuxt-ui/.output/public/. "$site_root/nuxt-ui/"
 cp -R frameworks/starlight/dist/. "$site_root/starlight/"
+cp -R frameworks/docusaurus/build/. "$site_root/docusaurus/"
 cp -R frameworks/vitepress/.vitepress/dist/. "$site_root/vitepress/"
 touch "$site_root/.nojekyll"
 

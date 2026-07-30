@@ -1,0 +1,26 @@
+---
+title: Static Site Generation
+sidebar_position: 110
+description: Per-locale prerendered HTML, static search indexes, and React hydration boundaries.
+criteria: ssg
+---
+
+# Static site generation
+
+**Result: native.** `docusaurus build` renders every doc to directory-style
+HTML and emits its JavaScript, CSS, asset, and search-index files. No
+application server runs in production.
+
+```mermaid
+flowchart TD
+  EN[English MDX] --> ENBuild[build --locale en]
+  JA[Japanese MDX] --> JABuild[build --locale ja]
+  ENBuild --> ENOut[build/en]
+  JABuild --> JAOut[build/ja]
+  ENOut --> Host[Static host]
+  JAOut --> Host
+```
+
+Document text and headings are in the initial HTML. Docusaurus then hydrates a
+React application for navigation, search, theme controls, and MDX components.
+That is static generation with client enhancement, not a zero-JavaScript site.

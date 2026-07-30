@@ -1,0 +1,29 @@
+---
+title: Mermaid 対応
+sidebar_position: 40
+description: Docusaurus 公式テーマで flowchart と sequence diagram を描画します。
+criteria: mermaid
+---
+
+# Mermaid
+
+**結果: 公式テーマ連携。** `@docusaurus/theme-mermaid` 3.10.2 と
+`markdown.mermaid: true` により Mermaid code fence を図に変換する。
+
+```mermaid
+flowchart LR
+  MDX[MDX source] --> Build[Docusaurus build]
+  Build --> HTML[Static HTML]
+  Build --> Index[Local search index]
+```
+
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant StaticHost
+  Browser->>StaticHost: GET /ja/criteria/mermaid/
+  StaticHost-->>Browser: prerendered HTML + assets
+```
+
+Mermaid は公式テーマとして保守されるが、図の描画はクライアント拡張であり bundle
+サイズも増える。

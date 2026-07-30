@@ -1,0 +1,20 @@
+---
+title: MDX と MDC
+sidebar_position: 30
+description: React カウンターを使う標準 MDX と、非対応の Nuxt MDC を比較します。
+criteria: mdx-mdc
+---
+
+import Counter from '@site/src/components/Counter'
+
+# MDX と MDC
+
+**結果: MDX は標準、MDC は非対応。** Docusaurus の文書は標準で MDX として
+compile でき、Markdown の隣で React component を import・render できる。
+
+<Counter />
+
+見出しと本文は prerender され、上のボタンは hydration 後に操作可能になる。
+
+Nuxt Content の MDC component syntax は別形式であり、Docusaurus は parse しない。
+移植可能な content policy では MDX と MDC を同じものとして扱えない。

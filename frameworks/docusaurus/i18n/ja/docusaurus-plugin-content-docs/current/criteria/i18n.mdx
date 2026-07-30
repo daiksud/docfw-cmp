@@ -1,0 +1,25 @@
+---
+title: 多言語対応（i18n）
+sidebar_position: 70
+description: 英語と日本語を明示した URL で生成する Docusaurus 標準ロケール設定です。
+criteria: i18n
+---
+
+# 多言語対応
+
+**結果: 標準設定と手動翻訳。** Docusaurus は `en` と `ja` を認識し、言語 metadata、
+Classic テーマの UI 翻訳、現在ページを保つ locale dropdown を提供する。
+
+英語 source は `docs/`、日本語文書は
+`i18n/ja/docusaurus-plugin-content-docs/current/` にある。本文の翻訳や file parity は
+Docusaurus が自動生成するものではない。
+
+このサンプルでは通常の既定 locale URL 規則を意図的に上書きする。2つの
+single-locale build に次の base URL を設定する。
+
+```text
+/docfw-cmp/docusaurus/en/
+/docfw-cmp/docusaurus/ja/
+```
+
+これにより locale dropdown は各ルートで同じページ末尾を保てる。
