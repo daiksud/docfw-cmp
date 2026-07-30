@@ -144,8 +144,8 @@ the same path set: an overview, assessment, local-running guide, criteria
 index, and the 15 individual criterion pages in each language. That
 file-level parity is a project convention maintained by authors; VitePress
 does not translate or create a counterpart page automatically. The default
-theme's top-left brand is `docfw-cmp` and links to the parent project hub at
-`/docfw-cmp/`, while language navigation remains within this chapter.
+theme's top-left brand shows each locale's site title and links to that
+locale's root, while language navigation remains within this chapter.
 
 The `locales` configuration supplies locale-specific titles, outline labels,
 edit links, last-updated text, pager text, dark-mode labels, and menu labels.
@@ -176,7 +176,7 @@ from additions made by this chapter.
 | Docs-directory placement | **Native** | The project root command uses configured `docs` source content; `index.md` creates directory indexes, while `README.md` remains an ordinary route. |
 | Asset placement | **Native** | `docs/public/` supplies stable copied files; relative assets beside Markdown go through Vite processing. |
 | Repository / directory complexity | **Moderate** | The base site is small; bilingual content, plugins, theme code, and the loader add bounded configuration. |
-| Customization flexibility | **Native extension points** | A theme extends the default theme and `custom.css` changes `--vp-*` variables and adds reusable classes. |
+| Customization flexibility | **Native extension points** | A theme extends the default theme, and `custom.css` adds reusable classes built on `--vp-*` variables. |
 | Documentation richness | **Rich, qualitative** | Official VitePress guides and API/default-theme references cover the features exercised here. |
 
 ## Directory structure
@@ -193,7 +193,7 @@ frameworks/vitepress/
 │   │   ├── index.ts                 # Extends default theme; registers Counter
 │   │   ├── components/
 │   │   │   └── Counter.vue          # Global Vue-in-Markdown demo component
-│   │   └── custom.css               # Theme variables and demo/component styles
+│   │   └── custom.css               # Demo and component styles
 │   └── dist/                        # Generated static site (not tracked)
 └── docs/                            # Authored source content
     ├── en/
@@ -209,6 +209,7 @@ frameworks/vitepress/
     │   └── criteria/                # Japanese mirror, including demo-asset.svg
     └── public/
         ├── index.html               # Static language-selection entry point
+        ├── vitepress-logo-large.svg # Home hero image
         └── assets/
             └── vitepress-demo.svg   # Public copied asset fixture
 ```

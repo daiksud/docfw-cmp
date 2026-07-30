@@ -17,7 +17,7 @@ This bilingual GitHub Pages sample adds further deployment-specific pieces:
 - A static-export root redirect workaround; static hosting cannot run the
   normal locale-detection middleware.
 - Pagefind indexing and export/base-path configuration for GitHub Pages.
-- Per-locale UI text dictionaries under `app/_dictionaries/` (for example `en.ts` and `ja.ts`), used for chrome text such as the banner, footer, search placeholders, and theme switch labels.
+- Per-locale UI text dictionaries under `app/_dictionaries/` (for example `en.ts` and `ja.ts`), used for chrome text such as the edit-page link, search placeholders, the table-of-contents heading, and theme switch labels.
 - Theme configuration — navbar, footer, sidebar behavior, search, and the locale switcher — assembled once in the root `app/[lang]/layout.tsx`.
 
 **Evidence in this repository:** the files above make the moving parts

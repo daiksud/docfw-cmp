@@ -150,9 +150,6 @@ workflow install Bun only.
 │   ├── _dictionaries/        # UI text dictionaries (en / ja)
 │   └── [lang]/
 │       ├── layout.tsx        # Root layout (Navbar / Footer / search / locale switch)
-│       ├── not-found.tsx     # Locale-aware 404 page
-│       ├── _components/
-│       │   └── copy-page.tsx # Locale-aware Copy Page button (see notes below)
 │       └── [[...mdxPath]]/
 │           └── page.tsx      # Catch-all route that renders content
 └── content/
@@ -218,47 +215,18 @@ Configuration enabled/added to support these demos:
   this site had English-only criteria pages, which broke on locale switch;
   that gap is now closed. The locale switch lives in the navbar
   (`LocaleSwitch`).
-- **A dev-only `script tag` console warning (harmless, does not occur in
-  production)**: switching locales in the dev server can trigger a React 19
-  console warning, `Encountered a script tag while rendering React
-  component`. This comes from inline `<script>` tags used internally by
-  `nextra-theme-docs`'s `<Layout>` — next-themes' theme-initialization script
-  and `<Banner>`'s visibility-control script — being re-rendered on the
-  client when the `[lang]` layout remounts on a locale switch. These scripts
-  only matter during the initial SSR pass, so re-rendering them on the client
-  (without executing them) is harmless. **It does not occur in a production
-  static build (`bun run build`) — verified.** It is also unrelated
-  to `reactStrictMode` (verified), and originates inside nextra / next-themes,
-  so it cannot be removed without patching `node_modules` (not addressed here
-  since it is harmless).
 - **GitHub alerts**: an empty `>` line is required right after `> [!NOTE]`
   (to make the marker its own paragraph). See `content/*/criteria/gfm.mdx`.
 - **Pinning zod**: `zod@4.4.x` has a regression where a missing key on a
   required `z.custom` field throws an `undefined` error, which breaks
   `nextra-theme-docs@4.6`'s `<Layout>` validation. `package.json`'s
   `overrides` therefore pins `zod@4.3.6`.
-- **Localizing the Copy Page button**: `nextra-theme-docs`'s built-in Copy
-  Page button (the button and dropdown at the top-right of the page) has
-  hardcoded English text, so it is disabled via
-  `<Layout copyPageButton={false}>`. A locale-aware replacement is
-  implemented at `app/[lang]/_components/copy-page.tsx` and rendered from
-  `page.tsx` instead. It renders inside `<main data-pagefind-body>`, so it
-  carries a `data-pagefind-ignore` attribute to keep its UI text out of the
-  search index.
-- **The feedback link is hidden**: `<Layout feedback={{ content: null }}>`
-  hides the default "Question? Give us feedback" link.
-- **404 page**: because `not-found.js` never receives props (including
-  `params`) per Next.js's design, `app/[lang]/not-found.tsx` determines the
-  locale from the URL's first path segment via `usePathname()`.
-  - ⚠️ Because this content resolves as a client component, tools that don't
-    execute JS (like `curl`) won't show the body (only the Flight client
-    reference is returned). It renders correctly in an actual browser
-    (verified with Playwright).
 - **Known i18n limitations (not addressed)**: the following are hardcoded
   strings inside `nextra` / `nextra-theme-docs` and cannot be changed via
   props (would require a `bun patch`, which would also make every locale
   show the same language, so this project leaves them as-is):
   - The `title` attribute (tooltip) on the theme/locale switch buttons
   - "Copy code" / "Toggle word wrap" on code blocks
+  - The built-in Copy Page button and its dropdown
   - "Collapse/Expand sidebar" / "Menu" in the sidebar
   - "Skip to Content" and various screen-reader `aria-label`s

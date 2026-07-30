@@ -85,7 +85,7 @@ authoring and layout, not runtime resizing or format conversion.
 
 ```text
 app/                       # Next.js layouts, docs route, static search route
-components/                # Provider, search, and MDX demonstrations
+components/                # Provider, static search client, and MDX components
 content/docs/en/           # 19 English documents
 content/docs/ja/           # 19 Japanese mirror documents
 lib/                       # Fumadocs source, i18n, and shared layout config

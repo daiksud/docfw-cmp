@@ -17,8 +17,9 @@ bilingual and GitHub Pages contracts.
 The official Nuxt UI docs template is an application template, not a distinct
 site-generator package. It does not ship a complete documentation i18n setup,
 so this sample implements explicit `content/en/` and `content/ja/` trees plus
-a small path-preserving locale control. Search results are filtered to the
-active locale while retaining a single Nuxt Content collection.
+a small path-preserving locale control inside the otherwise stock template
+header. Search results are filtered to the active locale while retaining a
+single Nuxt Content collection.
 
 ## Requirements
 

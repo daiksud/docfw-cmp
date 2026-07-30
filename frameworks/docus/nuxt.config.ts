@@ -96,7 +96,6 @@ export default defineNuxtConfig({
     name: 'Docus — docfw-cmp'
   },
   llms: {
-    domain: 'https://daiksud.github.io/docfw-cmp/docus',
-    contentRawMarkdown: false
+    domain: 'https://daiksud.github.io/docfw-cmp/docus'
   }
 })

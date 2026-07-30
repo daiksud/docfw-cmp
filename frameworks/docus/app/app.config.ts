@@ -4,16 +4,16 @@ export default defineAppConfig({
     colorMode: ''
   },
   seo: {
-    title: 'Docus — docfw-cmp',
-    titleTemplate: '%s — Docus — docfw-cmp',
-    description: 'A bilingual, hands-on Docus documentation-framework comparison.'
+    title: 'Docus',
+    titleTemplate: '%s — Docus',
+    description: 'A bilingual documentation sample built with the stock Docus starter.'
   },
   header: {
-    title: 'docfw-cmp',
+    title: 'Docus',
     logo: {
       light: '',
       dark: '',
-      alt: 'docfw-cmp'
+      alt: 'Docus'
     }
   },
   search: {
@@ -27,20 +27,6 @@ export default defineAppConfig({
     rootDir: 'frameworks/docus'
   },
   socials: {},
-  toc: {
-    title: 'On this page',
-    bottom: {
-      title: 'Docus resources',
-      links: [
-        {
-          icon: 'i-lucide-book-open',
-          label: 'Docus documentation',
-          to: 'https://docus.dev/',
-          target: '_blank'
-        }
-      ]
-    }
-  },
   assistant: {
     floatingInput: false,
     explainWithAi: false
@@ -49,18 +35,6 @@ export default defineAppConfig({
     colors: {
       primary: 'emerald',
       neutral: 'slate'
-    },
-    pageHero: {
-      slots: {
-        title: 'font-semibold sm:text-6xl',
-        container: '!pb-0'
-      }
-    },
-    pageCard: {
-      slots: {
-        container: 'lg:flex min-w-0',
-        wrapper: 'flex-none'
-      }
     }
   }
 })

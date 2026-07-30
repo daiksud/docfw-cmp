@@ -15,6 +15,6 @@ criteria: dark-mode
 
 Mermaid はこのサイトのプラグイン設定に従ってテーマを選びます。図の可読性も外観を切り替えて確認しますが、ダークモードの有無と Mermaid プラグインの有無は別の機能です。
 
-プロジェクトは `.vitepress/theme/custom.css` でブランド変数を上書きし、既定テーマが外観の切替と基本パレットを提供します。
+プロジェクトの `.vitepress/theme/custom.css` は `--vp-c-brand-1` などのテーマ変数を使ってデモ用のクラスを装飾し、既定テーマが外観の切替と両方のパレットを提供します。
 
 カスタム配色の例は [カスタマイズ](/ja/criteria/customization) にあります。

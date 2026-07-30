@@ -56,8 +56,9 @@ The preview server maps `build/` to
 `http://127.0.0.1:4173/docfw-cmp/docusaurus/`, matching the production base
 path. Build again before previewing changed sources.
 
-`bun run verify` enforces the 19+19 route set, directory-style HTML, exact hub
-link, locale counterparts, and a 19-page local search index for each language.
+`bun run verify` enforces the 19+19 route set, directory-style HTML, absence of
+the project-hub link, locale counterparts, and a 19-page local search index for
+each language.
 
 The build wrapper runs Docusaurus once per locale, normalizes its localized
 output directories, and writes a static language selector at the framework
@@ -98,8 +99,8 @@ boundary to retest when upgrading the search theme.
 
 ## Navigation and theme
 
-- The top-left `docfw-cmp` brand links to `/docfw-cmp/`, outside this framework
-  base path.
+- The navbar brand is stock classic-theme markup and links to this sample's own
+  locale root through `baseUrl`.
 - Docusaurus's locale dropdown preserves the current document ID while moving
   between the explicit English and Japanese base URLs.
 - The classic color-mode control follows the system preference initially and
@@ -142,9 +143,8 @@ frameworks/docusaurus/
 │   ├── serve.mjs                # base-aware static preview server
 │   └── verify.mjs               # route, link, and search-index contract
 ├── src/
-│   ├── components/              # React counter example
-│   ├── css/custom.css           # Infima variables and demo styles
-│   └── theme/                   # exact project-hub link
+│   ├── components/              # React counter example used by an MDX page
+│   └── css/custom.css           # Infima variables and demo styles
 ├── static/img/                  # copied public asset fixtures
 ├── docusaurus.config.mjs
 ├── sidebars.mjs

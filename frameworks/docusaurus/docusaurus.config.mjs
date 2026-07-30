@@ -93,14 +93,10 @@ const config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'docfw-cmp',
+      title: 'Docusaurus',
       logo: {
-        alt: 'docfw-cmp',
+        alt: 'Docusaurus',
         src: 'img/mark.svg',
-        href: '/docfw-cmp/',
-        target: '_self',
-        width: 24,
-        height: 24,
       },
       items: [
         {

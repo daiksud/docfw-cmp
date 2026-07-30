@@ -18,9 +18,11 @@ that apply the same criteria to each framework.
 | [Docusaurus](https://docusaurus.io/) | React | [English](https://daiksud.github.io/docfw-cmp/docusaurus/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/docusaurus/ja/) | [`frameworks/docusaurus`](./frameworks/docusaurus/) |
 | [VitePress](https://vitepress.dev/) | Vue and Vite | [English](https://daiksud.github.io/docfw-cmp/vitepress/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/vitepress/ja/) | [`frameworks/vitepress`](./frameworks/vitepress/) |
 
-Every sample uses `docfw-cmp` as its top-left brand and links that
-brand to the project hub. Each also includes a practical assessment page that
-separates hands-on observations from dated, externally verifiable facts.
+Every sample is kept as close to its framework's stock output as possible: it
+adds no navigation chrome the framework does not ship itself, so each site is
+a plain documentation site rather than a customized one. Each also includes a
+practical assessment page that separates hands-on observations from dated,
+externally verifiable facts.
 
 All seven samples intentionally publish the same directory-style route set.
 For example, corresponding GFM pages include

@@ -10,15 +10,6 @@
   --color-fd-primary: hsl(264 86% 72%);
 }
 
-html {
-  scrollbar-gutter: stable;
-}
-
-html > body[data-scroll-locked] {
-  margin-right: 0 !important;
-  --removed-body-scroll-bar-size: 0px !important;
-}
-
 .demo-panel {
   margin: 1rem 0;
   border: 1px solid color-mix(in srgb, var(--color-fd-primary) 35%, transparent);
@@ -55,14 +46,6 @@ html > body[data-scroll-locked] {
 
 .mermaid-fallback {
   overflow-x: auto;
-}
-
-.page-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--color-fd-border);
-  padding-bottom: 0.75rem;
 }
 
 .comparison-result {

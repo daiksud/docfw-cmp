@@ -6,8 +6,7 @@
   --ifm-color-primary-light: #29d5b0;
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
-  --ifm-code-font-size: 92%;
-  --ifm-navbar-height: 4rem;
+  --ifm-code-font-size: 95%;
 }
 
 [data-theme='dark'] {
@@ -18,10 +17,6 @@
   --ifm-color-primary-light: #29d5b0;
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
-}
-
-.navbar__logo {
-  margin-right: 0.5rem;
 }
 
 .counter-demo {
@@ -59,37 +54,4 @@
   font-weight: 700;
   margin: 1rem 0;
   padding: 1rem;
-}
-
-/* The homepage must stay a docs route to preserve the mirrored 19-route
-   contract. Standard frontmatter removes its docs chrome; these rules only
-   release the remaining docs-container width and padding constraints. */
-html.docs-doc-id-index .pagination-nav {
-  display: none !important;
-}
-
-html.docs-doc-id-index main[class*='docMainContainer'],
-html.docs-doc-id-index main[class*='docMainContainer'] > .container,
-html.docs-doc-id-index [class*='docItemContainer'],
-html.docs-doc-id-index .theme-doc-markdown {
-  max-width: none !important;
-  margin: 0 !important;
-}
-
-html.docs-doc-id-index main[class*='docMainContainer']
-  > .container {
-  padding: 0 !important;
-}
-
-html.docs-doc-id-index main[class*='docMainContainer']
-  > .container
-  > .row {
-  margin: 0;
-}
-
-html.docs-doc-id-index main[class*='docMainContainer']
-  > .container
-  > .row
-  > .col {
-  padding: 0;
 }

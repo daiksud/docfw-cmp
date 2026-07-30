@@ -17,9 +17,9 @@ framework samples.
 The content roots are `content/en/` and `content/ja/`. Numeric filename
 prefixes control generated navigation order and are removed from public URLs.
 Docus provides its theme, filesystem navigation, search, color mode, MDC,
-Nuxt Image integration, and Nuxt Content routing. This project owns the Pages
-base path, bilingual authored content, project-hub brand link, and Mermaid
-renderer.
+Nuxt Image integration, and Nuxt Content routing. The header, page controls,
+and landing chrome are Docus's own; this project owns only the Pages base
+path, bilingual authored content, and the Mermaid renderer.
 
 ## Requirements
 
@@ -65,7 +65,7 @@ presented as Docus features.
 ## Directory map
 
 ```text
-app/                         # Layer overrides, styles, and demo components
+app/                         # Demo components, one layer override, and styles
 content/en/                  # 19 English documents
 content/ja/                  # 19 Japanese mirror documents
 public/index.html            # Static framework-root locale selector
@@ -88,8 +88,19 @@ nuxt.config.ts               # i18n, Pages base, and prerender contract
   queries can otherwise cross request state under the parallel, multi-site
   comparison build and intermittently return a 404 for one locale's entry
   pages.
-- The project overrides Docus's SEO composable because the upstream canonical
-  URL logic does not include a nested `app.baseURL` by itself.
+- Docus's stock page header ships a "Copy page" control backed by raw Markdown
+  endpoints, so `.output/public/raw/` now contains a Markdown twin per document.
+  Those endpoints assume a root-hosted site; under this sample's nested
+  `/docfw-cmp/docus/` base the button is present but not wired to the emitted
+  files. The behavior is left as Docus ships it.
+- The project overrides Docus's SEO composable (`app/composables/useSeo.ts`)
+  because the upstream canonical URL logic does not include a nested
+  `app.baseURL` by itself.
+- `app/components/app/AppHeaderLeft.vue` is the only shadowed layer component
+  left, and it is deliberately benign: it keeps Docus's locale-aware home link
+  and only emphasizes the brand text, so the customization criterion page has a
+  live example of the override mechanism. Everything else in the header,
+  including the stock "Copy page" and MCP dropdown, is Docus as shipped.
 
 The dated `/assessment/` pages separate hands-on conclusions from linked,
 externally verifiable facts.

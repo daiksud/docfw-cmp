@@ -3,14 +3,34 @@ title: Docusaurus comparison
 sidebar_position: 1
 slug: /
 description: A working bilingual Docusaurus site used to evaluate documentation-framework capabilities in practice.
-hide_title: true
-hide_table_of_contents: true
-displayed_sidebar: null
-custom_edit_url: null
-pagination_next: null
-pagination_prev: null
 ---
 
-import DocusaurusHome from '@site/src/components/DocusaurusHome'
+# Docusaurus comparison
 
-<DocusaurusHome locale="en" />
+This site is the Docusaurus entry of
+[docfw-cmp](https://github.com/daiksud/docfw-cmp). It is a plain Docusaurus
+site built on the classic preset, and it publishes the same 19 English and 19
+Japanese pages as every other framework sample in the comparison.
+
+Nothing here is a mock-up: every claim on the criterion pages is demonstrated
+by this build itself.
+
+## Start here
+
+- [Comparison criteria](./criteria/index.mdx) — 15 capability findings, each
+  with a live demonstration on the page.
+- [Assessment](./assessment.mdx) — a dated, practical read on using Docusaurus
+  for bilingual product documentation.
+- [Running locally](./running-locally.mdx) — install, develop, build, and
+  preview commands for this directory.
+
+## What this sample exercises
+
+- **English and Japanese** — each locale is built separately under its own
+  base URL, and the locale dropdown keeps the current page when switching.
+- **Local search** — an offline Lunr index ships with the generated site; no
+  network service or credentials are involved.
+- **Light and dark mode** — the classic theme's color-mode control follows the
+  system preference and remembers an explicit choice.
+- **Static output** — every route is prerendered as directory-style HTML
+  beneath the framework's own base path.

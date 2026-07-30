@@ -125,8 +125,8 @@ for (const locale of locales) {
     )
     const html = await readFile(htmlPath, 'utf8')
 
-    if (!html.includes('href="/docfw-cmp/"')) {
-      fail(`Missing exact hub link in ${htmlPath}`)
+    if (html.includes('href="/docfw-cmp/"')) {
+      fail(`Unexpected project-hub link in ${htmlPath}`)
     }
 
     const localePeer = `${frameworkBase}${otherLocale}${route}`

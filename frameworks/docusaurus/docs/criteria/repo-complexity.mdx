@@ -15,7 +15,7 @@ flowchart LR
   Config[docusaurus.config.mjs] --> Core[Docusaurus core]
   Sidebar[sidebars.mjs] --> Core
   Docs[docs + i18n] --> Core
-  Theme[src/theme + CSS] --> Core
+  Theme[src/css + components] --> Core
   Search[local-search theme] --> Core
   Core --> Output[build/en + build/ja]
 ```

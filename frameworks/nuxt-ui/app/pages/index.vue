@@ -5,14 +5,14 @@ onMounted(() => {
 })
 
 useSeoMeta({
-  title: 'Nuxt UI — docfw-cmp',
-  description: 'Choose a language for the Nuxt UI comparison.'
+  title: 'Nuxt UI Docs',
+  description: 'Choose a language for these Nuxt UI documentation pages.'
 })
 </script>
 
 <template>
   <UContainer class="py-24 text-center">
-    <h1 class="text-3xl font-bold">Nuxt UI — docfw-cmp</h1>
+    <h1 class="text-3xl font-bold">Nuxt UI Docs</h1>
     <p class="mt-4 text-muted">Selecting a language…</p>
     <p class="mt-6">
       <a href="./en/">English</a> /

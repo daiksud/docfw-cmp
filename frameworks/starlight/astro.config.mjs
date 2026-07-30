@@ -24,10 +24,7 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: {
-        en: 'Starlight — docfw-cmp',
-        ja: 'Starlight — docfw-cmp'
-      },
+      title: 'Starlight',
       description:
         'Starlight evaluation for the docfw-cmp document framework comparison project.',
       defaultLocale: 'en',
@@ -52,11 +49,6 @@ export default defineConfig({
           'https://github.com/daiksud/docfw-cmp/edit/main/frameworks/starlight/'
       },
       social: [
-        {
-          icon: 'link',
-          label: 'docfw-cmp project hub',
-          href: '/docfw-cmp/'
-        },
         {
           icon: 'github',
           label: 'GitHub',

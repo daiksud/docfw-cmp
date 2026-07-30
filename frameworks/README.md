@@ -30,10 +30,11 @@
 
 ## Site conventions
 
-Every framework example uses **`docfw-cmp`** as the top-left site brand. The
-brand links back to the project hub at
-**https://daiksud.github.io/docfw-cmp/** rather than to that framework's
-locale home.
+Every framework example presents the branding its own framework ships by
+default, and that brand links to the example's own locale home. The samples
+deliberately avoid adding anything the framework does not provide itself, so
+none of them links back to the project hub. Navigation runs one way: the hub
+at **https://daiksud.github.io/docfw-cmp/** links out to each example.
 
 Each implemented example also includes a bilingual practical-assessment page.
 It separates hands-on impressions from dated, externally verifiable facts.

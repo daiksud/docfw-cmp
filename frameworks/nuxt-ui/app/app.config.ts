@@ -12,17 +12,23 @@ export default defineAppConfig({
     }
   },
   seo: {
-    siteName: 'Nuxt UI — docfw-cmp'
+    siteName: 'Nuxt UI Docs'
   },
   header: {
+    title: 'Nuxt UI Docs',
     to: '/',
+    logo: {
+      alt: '',
+      light: '',
+      dark: ''
+    },
     search: true,
     colorMode: true,
     links: [{
       'icon': 'i-simple-icons-github',
       'to': 'https://github.com/daiksud/docfw-cmp/tree/main/frameworks/nuxt-ui',
       'target': '_blank',
-      'aria-label': 'GitHub source'
+      'aria-label': 'GitHub'
     }]
   },
   footer: {

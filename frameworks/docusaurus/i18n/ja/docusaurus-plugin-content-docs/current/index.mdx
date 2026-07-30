@@ -3,14 +3,33 @@ title: Docusaurus 比較
 sidebar_position: 1
 slug: /
 description: ドキュメントフレームワークの機能を実際に評価する、日英対応の Docusaurus サイトです。
-hide_title: true
-hide_table_of_contents: true
-displayed_sidebar: null
-custom_edit_url: null
-pagination_next: null
-pagination_prev: null
 ---
 
-import DocusaurusHome from '@site/src/components/DocusaurusHome'
+# Docusaurus 比較
 
-<DocusaurusHome locale="ja" />
+このサイトは [docfw-cmp](https://github.com/daiksud/docfw-cmp) の Docusaurus
+版である。Classic preset をそのまま使った素の Docusaurus サイトであり、他の
+フレームワークのサンプルと同じ英語 19 ページ・日本語 19 ページを公開する。
+
+モックアップは含まない。評価項目ページに書かれた内容は、このビルド自体で
+実際に動作を確認できる。
+
+## はじめに読むページ
+
+- [評価項目](./criteria/index.mdx) — 15 個の機能評価。各ページで実際の動作を
+  確認できる。
+- [実践評価](./assessment.mdx) — 日英のプロダクトドキュメントに Docusaurus を
+  使う場合の、日付付きの実践的な所感。
+- [ローカルでの実行](./running-locally.mdx) — このディレクトリでの install、
+  開発、build、プレビュー手順。
+
+## このサンプルで確認できること
+
+- **日本語と英語** — ロケールごとに専用の base URL で個別にビルドし、ロケール
+  切り替えでも同じページを保つ。
+- **ローカル検索** — オフラインの Lunr インデックスを同梱する。外部サービスや
+  認証情報は不要。
+- **ライト/ダークモード** — Classic テーマの配色切り替えは初期状態で OS 設定に
+  従い、明示的な選択を記憶する。
+- **静的出力** — すべての route を、専用ベースパス以下のディレクトリ形式 HTML
+  として事前生成する。

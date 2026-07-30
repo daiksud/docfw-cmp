@@ -1,4 +1,3 @@
-import { HubLink } from '@/components/hub-link';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { i18n } from './i18n';
 import { uiTranslations } from 'fumadocs-ui/i18n';
@@ -64,7 +63,7 @@ export const translations = i18n
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      title: HubLink,
+      title: 'Fumadocs',
     },
     githubUrl: 'https://github.com/daiksud/docfw-cmp/tree/main/frameworks/fumadocs',
   };
