@@ -1,0 +1,44 @@
+---
+title: GFM 互換性
+description: Starlight のテーブル、タスク、オートリンク、GitHub Alerts の制約。
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components'
+
+Astro の Markdown パイプラインはテーブル、タスクリスト、取り消し線、
+オートリンクなど一般的な GitHub Flavored Markdown を扱えます。
+
+## GFM の基本例
+
+| 機能 | 例 | 結果 |
+| --- | --- | --- |
+| テーブル | この表 | 対応 |
+| タスクリスト | 下のチェックボックス | 対応 |
+| オートリンク | https://starlight.astro.build/ | 対応 |
+
+- [x] タスクリストを表示する
+- [ ] 未完了項目を残す
+
+~~削除された文~~ と、上の裸 URL は自動でリンクになります。
+
+## GitHub Alerts
+
+追加の remark プラグインがなければ、GitHub と同じ blockquote マーカーは
+Starlight の alert として装飾されません。
+
+> [!NOTE]
+>
+> これは意図的に残した生の互換性テストです。
+
+Starlight が標準提供する相当機能は `Aside`（Markdown directive でも利用可）です。
+
+<Aside type="note" title="Note">補足情報です。</Aside>
+<Aside type="tip" title="Tip">便利な近道です。</Aside>
+<Aside type="note" title="Important">見落としてほしくない情報です。</Aside>
+<Aside type="caution" title="Warning">予期しない挙動への注意です。</Aside>
+<Aside type="danger" title="Caution">特に慎重な操作が必要です。</Aside>
+
+表示品質は高い一方、5 種類の GitHub Alert 記法との互換性は標準ではなく
+**部分対応**です。

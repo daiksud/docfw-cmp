@@ -27,6 +27,8 @@ jobs:
             output: .output/public
           - framework: nuxt-ui
             output: .output/public
+          - framework: starlight
+            output: dist
           - framework: vitepress
             output: .vitepress/dist
           # Add future frameworks here as they're built, e.g.:

@@ -1,0 +1,45 @@
+:root {
+  --sl-color-accent-low: #32105f;
+  --sl-color-accent: #a66cff;
+  --sl-color-accent-high: #eadcff;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #eee1ff;
+  --sl-color-accent: #6d28d9;
+  --sl-color-accent-high: #351066;
+}
+
+.demo-counter {
+  margin-block: 1rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.55rem;
+  color: var(--sl-color-text);
+  background: var(--sl-color-gray-6);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mermaid-frame {
+  margin-block: 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  background: var(--sl-color-bg-nav);
+}
+
+.mermaid-frame pre {
+  margin: 0;
+  background: transparent;
+}
+
+.custom-gradient-box {
+  margin-block: 1rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6d28d9, #db2777);
+}

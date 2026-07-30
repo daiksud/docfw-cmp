@@ -1,0 +1,33 @@
+---
+title: ローカルでの実行
+description: Starlight サンプルのインストール、開発、ビルド、プレビュー手順。
+sidebar:
+  order: 3
+---
+
+## 必要要件
+
+- [Bun](https://bun.sh/) 1.3.14 以降
+
+このサンプルでは、依存関係のインストールとすべての Astro CLI コマンドの
+runtime に Bun を使用します。
+
+## インストールと開発
+
+```sh
+bun install
+bun run dev
+```
+
+Astro は設定済みベースパスを
+`http://localhost:4321/docfw-cmp/starlight/ja/` で配信します。
+
+## ビルドとプレビュー
+
+```sh
+bun run build
+bun run preview
+```
+
+静的出力は `dist/` に生成されます。Pagefind の索引作成は Starlight の本番
+ビルドに含まれるため、検索結果は開発サーバーではなくビルド後に確認します。

@@ -1,0 +1,15 @@
+---
+title: Static Site Generation
+description: Starlight の事前生成と Astro の必要箇所だけの JavaScript。
+sidebar:
+  order: 12
+---
+
+Starlight ページは標準で事前生成されます。`astro build` は各ドキュメントルートに
+ディレクトリ形式の `index.html` を作り、CDN や GitHub Pages で配信できます。
+本文とリンクは静的 HTML 内に存在します。
+
+Astro は全コンテンツコンポーネントを自動 hydration しません。このサンプルで
+ブラウザ JavaScript を追加するのは Starlight の検索・テーマ操作、counter、
+クライアント描画 Mermaid など必要な機能だけです。ビルドは外部データを取得せず
+決定的です。

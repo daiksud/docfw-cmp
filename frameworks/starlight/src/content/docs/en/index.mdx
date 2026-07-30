@@ -1,0 +1,45 @@
+---
+title: Starlight comparison
+description: A working bilingual Starlight site used to evaluate documentation-framework capabilities in practice.
+template: splash
+hero:
+  title: Make the Starlight comparison shine
+  tagline: A working bilingual Starlight site built with Astro and MDX—not a feature checklist alone.
+  image:
+    file: ../../../assets/comparison-star.svg
+  actions:
+    - text: Explore the criteria
+      link: ./criteria/
+      icon: right-arrow
+    - text: Read the assessment
+      link: ./assessment/
+      icon: open-book
+      variant: minimal
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="English and Japanese" icon="translate">
+    Authored locale trees keep every comparison page aligned while the
+    language switch preserves the current path.
+  </Card>
+  <Card title="Local search" icon="magnifier">
+    Pagefind keeps full-text discovery fast and entirely inside the generated
+    documentation site.
+  </Card>
+  <Card title="Theme-ready" icon="moon">
+    Starlight’s native appearance control demonstrates carefully matched light
+    and dark modes.
+  </Card>
+  <Card title="Static delivery" icon="rocket">
+    Directory-style HTML is generated beneath an isolated deployment base path.
+  </Card>
+</CardGrid>
+
+<LinkButton href="./running-locally/" icon="right-arrow" variant="secondary">
+  Run this Starlight site locally
+</LinkButton>
