@@ -22,7 +22,7 @@ the default theme.
   </div>
 </div>
 
-The relevant project overrides include:
+Brand variables can be retuned in a custom stylesheet, for example:
 
 ```css
 :root {

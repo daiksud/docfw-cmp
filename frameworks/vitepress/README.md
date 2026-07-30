@@ -24,9 +24,11 @@ This project uses **Bun** for dependency installation and scripts. Its direct
 VitePress/Vue dependencies are `vitepress` `2.0.0-alpha.18` and `vue`
 `^3.5.39`; TypeScript `^7.0.2` is a development dependency. The checked-in
 Bun lockfile resolves those packages for reproducible installs. The Pages
-workflow uses Bun 1.3.14 and Node.js 22.12.0. VitePress v2 officially requires
-Node.js 22 or later; this project declares that requirement in `package.json`
-and pins the minimum supported version in the repository `mise.toml`.
+workflow and every local script use Bun 1.3.14. VitePress v2's upstream runtime
+requirement names Node.js 22 or later, but this comparison deliberately tests
+the CLI through Bun's compatibility runtime. `package.json` declares the Bun
+minimum and every script uses `bun --bun` so the executable's Node.js shebang
+cannot select a different runtime.
 
 The following distinction matters when comparing framework features:
 
@@ -55,9 +57,9 @@ project-level test coverage rather than upstream v2 support declarations.
 
 ## Requirements and local use
 
-Run all commands from this directory. VitePress v2 requires Node.js 22 or
-later, and this project also uses [Bun](https://bun.sh/). From the repository
-root, `mise install` installs the pinned Node.js and Bun versions.
+Run all commands from this directory. This project requires
+[Bun](https://bun.sh/) 1.3.14 or later. From the repository root, `mise
+install` installs the pinned Bun version.
 
 ```sh
 cd frameworks/vitepress
@@ -87,7 +89,8 @@ bun run build
 bun run preview
 ```
 
-The scripts expand to `vitepress build .` and `vitepress preview .`.
+The scripts expand to `bun --bun vitepress build .` and `bun --bun vitepress
+preview .`.
 The build writes the static site to `.vitepress/dist`; the preview server
 normally exposes the same base-aware routes at
 `http://localhost:4173/docfw-cmp/vitepress/`, including `/en/` and `/ja/`.
@@ -141,8 +144,8 @@ the same path set: an overview, assessment, local-running guide, criteria
 index, and the 15 individual criterion pages in each language. That
 file-level parity is a project convention maintained by authors; VitePress
 does not translate or create a counterpart page automatically. The default
-theme's top-left brand is `docfw-cmp` and links to the parent project hub at
-`/docfw-cmp/`, while language navigation remains within this chapter.
+theme's top-left brand shows each locale's site title and links to that
+locale's root, while language navigation remains within this chapter.
 
 The `locales` configuration supplies locale-specific titles, outline labels,
 edit links, last-updated text, pager text, dark-mode labels, and menu labels.
@@ -173,7 +176,7 @@ from additions made by this chapter.
 | Docs-directory placement | **Native** | The project root command uses configured `docs` source content; `index.md` creates directory indexes, while `README.md` remains an ordinary route. |
 | Asset placement | **Native** | `docs/public/` supplies stable copied files; relative assets beside Markdown go through Vite processing. |
 | Repository / directory complexity | **Moderate** | The base site is small; bilingual content, plugins, theme code, and the loader add bounded configuration. |
-| Customization flexibility | **Native extension points** | A theme extends the default theme and `custom.css` changes `--vp-*` variables and adds reusable classes. |
+| Customization flexibility | **Native extension points** | A theme extends the default theme, and `custom.css` adds reusable classes built on `--vp-*` variables. |
 | Documentation richness | **Rich, qualitative** | Official VitePress guides and API/default-theme references cover the features exercised here. |
 
 ## Directory structure
@@ -190,7 +193,7 @@ frameworks/vitepress/
 │   │   ├── index.ts                 # Extends default theme; registers Counter
 │   │   ├── components/
 │   │   │   └── Counter.vue          # Global Vue-in-Markdown demo component
-│   │   └── custom.css               # Theme variables and demo/component styles
+│   │   └── custom.css               # Demo and component styles
 │   └── dist/                        # Generated static site (not tracked)
 └── docs/                            # Authored source content
     ├── en/
@@ -206,6 +209,7 @@ frameworks/vitepress/
     │   └── criteria/                # Japanese mirror, including demo-asset.svg
     └── public/
         ├── index.html               # Static language-selection entry point
+        ├── vitepress-logo-large.svg # Home hero image
         └── assets/
             └── vitepress-demo.svg   # Public copied asset fixture
 ```

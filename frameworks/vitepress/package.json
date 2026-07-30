@@ -1,14 +1,15 @@
 {
   "name": "vitepress-docfw-cmp",
   "private": true,
+  "packageManager": "bun@1.3.14",
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "bun": ">=1.3.14"
   },
   "scripts": {
-    "dev": "vitepress dev .",
-    "build": "vitepress build .",
-    "preview": "vitepress preview ."
+    "dev": "bun --bun vitepress dev .",
+    "build": "bun --bun vitepress build .",
+    "preview": "bun --bun vitepress preview ."
   },
   "dependencies": {
     "markdown-it-footnote": "^4.0.0",

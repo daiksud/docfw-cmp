@@ -20,8 +20,8 @@ VitePress theme variables, so their foregrounds and backgrounds adapt when the
 appearance changes.
 :::
 
-The project overrides brand variables in `.vitepress/theme/custom.css`
-for both `:root` and `.dark`, while the default theme supplies the mode
-switching and base palette. See the official
+The project's `.vitepress/theme/custom.css` styles its demonstration classes
+with theme variables such as `--vp-c-brand-1`, while the default theme
+supplies the mode switching and both palettes. See the official
 [site configuration reference](https://vitepress.dev/reference/site-config#appearance)
 and the [customization page](/en/criteria/customization).

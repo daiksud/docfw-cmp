@@ -138,6 +138,15 @@ for index in "${!frameworks[@]}"; do
     exit 1
   fi
 
+  # Each sample must present the stock framework chrome, so no page may link
+  # back to the project hub. The trailing quote keeps this from matching the
+  # framework's own deployment base (for example "/docfw-cmp/nextra/").
+  if grep -R -q -F --include='*.html' 'href="/docfw-cmp/"' \
+    "$output/en" "$output/ja"; then
+    printf '%s still links to the docfw-cmp project hub.\n' "$framework" >&2
+    exit 1
+  fi
+
 done
 
 route_count="$(awk 'END { print NR }' "$baseline_routes")"

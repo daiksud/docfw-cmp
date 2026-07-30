@@ -48,7 +48,7 @@ VitePress には GitHub 形式の [Alerts](https://vitepress.dev/guide/markdown#
 
 ### VitePress
 
-調査結果は、放棄ではなく活発な開発を示します。npm の安定版は [1.6.4](https://www.npmjs.com/package/vitepress/v/1.6.4)（2025-08-05 公開）、[2.0.0-alpha.1](https://www.npmjs.com/package/vitepress/v/2.0.0-alpha.1) は 2025-01-22 公開、最新 prerelease の [alpha.18](https://www.npmjs.com/package/vitepress/v/2.0.0-alpha.18) は 2026-07-06 公開です。[リポジトリー履歴](https://github.com/vuejs/vitepress/commits/main/)には 2026-07-10 までのコミットと 2026 年の alpha リリースがあります。およそ 1.5 年続く v2 prerelease と遅い安定版の更新頻度はリリース計画上の懸念ですが、放棄の根拠ではありません。このサンプルは `2.0.0-alpha.18` を意図して固定しており、このスナップショットでは静的ビルドが成功していますが、安定版ではなく prerelease です。VitePress v2 は公式に Node.js 22 以上を要求するため、リポジトリーのビルド環境では Node.js 22.12.0 を固定しています。
+調査結果は、放棄ではなく活発な開発を示します。npm の安定版は [1.6.4](https://www.npmjs.com/package/vitepress/v/1.6.4)（2025-08-05 公開）、[2.0.0-alpha.1](https://www.npmjs.com/package/vitepress/v/2.0.0-alpha.1) は 2025-01-22 公開、最新 prerelease の [alpha.18](https://www.npmjs.com/package/vitepress/v/2.0.0-alpha.18) は 2026-07-06 公開です。[リポジトリー履歴](https://github.com/vuejs/vitepress/commits/main/)には 2026-07-10 までのコミットと 2026 年の alpha リリースがあります。およそ 1.5 年続く v2 prerelease と遅い安定版の更新頻度はリリース計画上の懸念ですが、放棄の根拠ではありません。このサンプルは `2.0.0-alpha.18` を意図して固定しており、このスナップショットでは静的ビルドが成功していますが、安定版ではなく prerelease です。VitePress v2 の公式ランタイム要件は Node.js 22 以上です。本リポジトリーでは代わりに CLI を Bun 1.3.14 で強制実行し、静的ビルドの成功をプロジェクト内の互換性検証として扱います。これは upstream のサポート宣言ではありません。
 
 ### Mermaid 統合
 
