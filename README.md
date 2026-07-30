@@ -72,6 +72,12 @@ and never starts a server.
 | `mise run build` | Build Nextra and VitePress in parallel, then assemble a GitHub Pages-equivalent static tree. |
 | `mise run serve` | Serve the existing static tree at `http://localhost:3000/`. |
 
+In an interactive terminal, the build command shows one status spinner per
+framework instead of streaming every framework log. A failed framework's full
+log is printed after the dashboard; CI receives concise line-oriented status
+updates without terminal control characters. Set `MISE_JOBS` to a positive
+integer to change the default concurrency of four.
+
 Run `mise run build` before `mise run serve`, and rebuild after changing site
 sources. Open either of these URLs after starting the server:
 

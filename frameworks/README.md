@@ -79,7 +79,7 @@ pipeline once built.
 
 ## Local Pages-equivalent preview
 
-The repository-root `mise.toml` pins Bun, Node.js, Python, and hk;
+The repository-root `mise.toml` pins Bun, Node.js, and hk;
 `.mise/tasks/` contains the executable `build` and `serve` file tasks. Install
 the tools and register the repository's hk hook once:
 
@@ -94,6 +94,11 @@ server. Build the complete static site explicitly with:
 ```sh
 mise run build
 ```
+
+Interactive builds show a spinner and elapsed time for each framework while
+keeping successful build logs quiet. Failed framework logs are printed in full.
+The build runs up to four frameworks at once by default; set `MISE_JOBS` to a
+positive integer to override that limit.
 
 Start the Pages-equivalent static server with:
 
