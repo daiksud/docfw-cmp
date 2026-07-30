@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="title desc">
+  <title id="title">Docus public asset demonstration</title>
+  <desc id="desc">A blue documentation window with a green Nuxt mountain.</desc>
+  <rect width="640" height="240" rx="24" fill="#eff6ff"/>
+  <rect x="42" y="36" width="556" height="168" rx="14" fill="#fff" stroke="#2563eb" stroke-width="4"/>
+  <path d="M90 164l62-88 48 68 34-46 50 66z" fill="#00dc82"/>
+  <path d="M330 82h190M330 116h150M330 150h178" stroke="#2563eb" stroke-width="14" stroke-linecap="round"/>
+</svg>
