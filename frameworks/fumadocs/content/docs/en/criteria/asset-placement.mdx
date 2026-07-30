@@ -1,0 +1,27 @@
+---
+title: Asset Placement
+description: Co-located MDX assets and stable public assets under the configured base path.
+---
+
+## Co-located asset
+
+The following image is `demo-asset.svg` beside this MDX file. Fumadocs MDX's
+image plugin resolves it through the Next.js build pipeline.
+
+![Co-located Fumadocs asset](./demo-asset.svg)
+
+## Public asset
+
+The following image lives at `public/assets/fumadocs-demo.svg`. Public files
+keep stable names, and this base-aware example uses the complete deployed path.
+
+<img
+  src="/docfw-cmp/fumadocs/assets/fumadocs-demo.svg"
+  alt="Fumadocs public asset demonstration"
+  width="720"
+  height="320"
+/>
+
+Choose co-location for content-owned assets that should participate in the
+bundler, and `public/` for stable URLs or files that must be copied unchanged.
+

@@ -1,0 +1,24 @@
+---
+title: Mermaid 対応
+description: Fumadocs の変換と公式資料にある統合で、Mermaid フェンスを静的 SVG に描画します。
+---
+
+## 結果
+
+Fumadocs は Mermaid ラッパーを標準搭載していません。公式ガイドは
+`remarkMdxMermaid` を提供し、レンダラーの選択を利用者に委ねています。
+このサイトは remark 変換と `beautiful-mermaid` を組み合わせ、静的ビルド中に SVG を作ります。
+
+```mermaid
+flowchart LR
+  MDX[MDX fence] --> Remark[remarkMdxMermaid]
+  Remark --> Component[Mermaid component]
+  Component --> SVG[Static SVG]
+```
+
+## 分類
+
+- フェンス変換: Fumadocs Core プラグイン
+- 図のレンダラー: サードパーティーの `beautiful-mermaid`
+- 本番の結果: 静的 HTML に埋め込まれた SVG
+

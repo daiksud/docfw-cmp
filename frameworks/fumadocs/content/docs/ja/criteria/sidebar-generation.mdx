@@ -1,0 +1,24 @@
+---
+title: サイドバー自動生成
+description: Fumadocs Loader がファイルと meta.json の順序から言語別サイドバーを生成します。
+---
+
+## 結果
+
+このページのサイドバーは `source.getPageTree('ja')` から生成されています。
+Fumadocs Loader がコンテンツのファイルシステムからルートとノードを作り、
+Fumadocs UI が PC とモバイルのナビゲーションに描画します。
+
+```text
+content/docs/ja/
+├── index.mdx
+├── assessment.mdx
+├── running-locally.mdx
+└── criteria/
+    ├── meta.json
+    ├── index.mdx
+    └── ...15 の評価ページ
+```
+
+`meta.json` が表示名と順序を指定します。このプロジェクトは両言語で意図的に同じナビゲーションを作っています。
+
