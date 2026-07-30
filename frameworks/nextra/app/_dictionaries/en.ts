@@ -7,9 +7,6 @@ const dictionary = {
   dark: 'Dark',
   light: 'Light',
   system: 'System',
-  frameworkSwitcher: {
-    label: 'Switch documentation framework'
-  },
   search: {
     placeholder: 'Search documentation…',
     emptyResult: 'No results found.',

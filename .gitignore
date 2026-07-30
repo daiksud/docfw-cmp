@@ -1,6 +1,7 @@
 # build output
 _site/
 .local/
+.playwright-cli/
 
 # dependencies (safety net for framework sub-projects not yet scaffolded)
 node_modules/

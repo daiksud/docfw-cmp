@@ -1,0 +1,24 @@
+---
+title: MDX and MDC
+description: Native MDX and React components, with no Nuxt MDC parser.
+---
+
+## Result
+
+**MDX is first-class.** `fumadocs-mdx` compiles documents to React Server
+Components and the page supplies the Fumadocs UI component map. Interactive
+client components can be embedded selectively.
+
+<Counter label="Interactive MDX counter" incrementLabel="Increment" />
+
+The counter above is imported once in `components/mdx.tsx` and invoked directly
+from this `.mdx` file.
+
+## MDC boundary
+
+Nuxt Content's MDC syntax is not a Fumadocs format. A project can build a custom
+content source or remark transform, but this sample makes no such adapter.
+
+<Callout type="warn" title="Classification">
+  MDX: built-in content path. MDC: unsupported in this configuration.
+</Callout>

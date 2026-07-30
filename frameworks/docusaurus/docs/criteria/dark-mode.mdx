@@ -1,0 +1,20 @@
+---
+title: Dark Mode
+sidebar_position: 80
+description: The classic theme's persisted, system-aware light and dark color modes.
+criteria: dark-mode
+---
+
+# Dark mode
+
+**Result: native classic-theme behavior.** The navbar color-mode control can
+follow the system preference and stores an explicit visitor choice. Docusaurus
+sets `data-theme="light"` or `data-theme="dark"` on the document element.
+
+This project's CSS defines both normal and dark primary colors. The same
+variables also style the counter, links, focus rings, and search UI.
+
+:::caution Author responsibility
+Custom components and diagrams still need contrast testing in both modes.
+Theme support does not make arbitrary authored colors accessible.
+:::

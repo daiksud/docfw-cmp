@@ -26,13 +26,13 @@ bun run dev
 [http://localhost:3000](http://localhost:3000) を開くと、優先言語（`/en` または `/ja`）へ
 リダイレクトされます。
 
-## ビルドと起動
+## ビルドとプレビュー
 
 ```sh
 bun run build
-bun run start
 ```
 
 `bun run build` は `postbuild` スクリプトも実行し、Pagefind の検索インデックスを
-`public/_pagefind` に生成します。そのため検索は本番ビルド（`bun run start`）後のみ有効に
-なり、開発モードでは無効です。
+`out/_pagefind` に生成します。そのため検索は静的な本番出力で有効になり、開発モードでは
+無効です。リポジトリールートで `mise run build && mise run serve` を実行すると、Bun で
+Pages 相当のサイトをプレビューできます。

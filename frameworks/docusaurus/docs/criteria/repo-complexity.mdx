@@ -1,0 +1,24 @@
+---
+title: Repository Complexity
+sidebar_position: 130
+description: The configuration, theme, locale, plugin, and build layers in this sample.
+criteria: repo-complexity
+---
+
+# Repository complexity
+
+**Result: moderate.** A basic Docusaurus site is small, but the full comparison
+adds an explicit two-locale build, offline search, and mirrored content.
+
+```mermaid
+flowchart LR
+  Config[docusaurus.config.mjs] --> Core[Docusaurus core]
+  Sidebar[sidebars.mjs] --> Core
+  Docs[docs + i18n] --> Core
+  Theme[src/theme + CSS] --> Core
+  Search[local-search theme] --> Core
+  Core --> Output[build/en + build/ja]
+```
+
+The directory boundaries are conventional and documented, but dependency
+count and React bundling are higher than a minimal Markdown-only generator.

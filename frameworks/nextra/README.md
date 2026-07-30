@@ -13,7 +13,7 @@ the Japanese mirror). The concise hands-on assessment is at
   between locales (every page exists in both languages)
 - **Full-text site search** — [Pagefind](https://pagefind.app/)
 - Automatic sidebar and table of contents (TOC) generation, dark mode
-- **Bun** as the package manager / task runner
+- **Bun** as the package manager, task runner, and JavaScript runtime
 
 ## Requirements
 
@@ -37,17 +37,18 @@ your preferred locale (`/en` or `/ja`) automatically.
 > [!NOTE]
 > In development mode the Pagefind search index has not been generated yet, so
 > search results won't appear. Search becomes available after a production
-> build (`bun run start`).
+> build served through the repository's static preview.
 
-## Build & start (production)
+## Build and preview (production)
 
 ```sh
 bun run build
-bun run start
 ```
 
 `bun run build` also runs the `postbuild` script, which generates the Pagefind
-search index into `public/_pagefind`.
+search index into `out/_pagefind`. From the repository root, `mise run build &&
+mise run serve` assembles and serves the complete Pages-equivalent site with
+Bun.
 
 ## Deployment (GitHub Pages)
 
@@ -64,7 +65,7 @@ every framework's example — see [`frameworks/README.md`](../README.md).
 
 - **Static export**: `next.config.mjs` sets `output: 'export'`, `basePath:
   '/docfw-cmp/nextra'`, and `images: { unoptimized: true }`, so `bun run
-  build` (`next build`) produces a self-contained `out/` directory instead of
+  build` (`next build --webpack`) produces a self-contained `out/` directory instead of
   a `.next` server build. These three options are applied **only when
   `NODE_ENV === 'production'`** (i.e. only for `next build`, not `next dev`),
   so local development keeps running at the plain `http://localhost:3000/`
@@ -106,14 +107,11 @@ every framework's example — see [`frameworks/README.md`](../README.md).
 > `content/<locale>/criteria/asset-placement.mdx` for the full writeup.
 
 > [!WARNING]
-> `bun run start` (`next start`) is **not** how this site is deployed, and no
-> longer works at all against a production (`NODE_ENV=production`) build now
-> that `output: 'export'` is set for it — Next.js refuses to start a Node
-> server against an export-only build (`"next start" does not work with
-> "output: export" configuration`). The deployed site is static files only;
-> there is no Node server behind it. To preview a production build locally
-> instead, serve the `out/` directory with any static file server, e.g.
-> `npx serve out`.
+> Next.js's `next start` command is **not** how this site is deployed and does
+> not work against a production (`NODE_ENV=production`) build with `output:
+> 'export'`. The deployed site is static files only; there is no application
+> server behind it. Use the repository-root `mise run build && mise run serve`
+> commands for a Pages-equivalent production preview.
 
 > [!NOTE]
 > Nextra's `i18n` option in `next.config.mjs` is **kept** even though
@@ -123,28 +121,20 @@ every framework's example — see [`frameworks/README.md`](../README.md).
 > env vars instead. Next.js's own config validation therefore never sees an
 > `i18n` key alongside `output: 'export'` (which it would otherwise reject),
 > so the static export builds cleanly — verified with a real build producing
-> 39 static pages.
+> all 38 bilingual documentation routes plus its static support pages.
 
 ## About the runtime (Bun)
 
-This project uses **Bun as the package manager and task runner**
-(`bun install` / `bun run ...`). Next.js itself, however, runs under **Node**
-in the default scripts.
-
-`bun --bun` variants that run Next.js under the Bun runtime are also provided:
-
-```sh
-bun run dev:bun     # bun --bun next dev
-bun run build:bun   # bun --bun next build
-bun run start:bun   # bun --bun next start
-```
-
-> [!WARNING]
-> As of today (Bun 1.3.x / Next.js 16 / nextra-theme-docs 4.6), running under
-> `bun --bun` fails to resolve `nextra-theme-docs`'s client components (such as
-> the sidebar), resulting in 500 errors. Please verify behavior with the Node
-> execution path (`bun run dev`, etc.). The `*:bun` scripts are expected to
-> become usable once Bun / Next.js compatibility improves.
+This project uses **Bun as the package manager, task runner, and JavaScript
+runtime**. The default scripts explicitly use `bun --bun` for the Next.js and
+Pagefind CLI wrappers, so `bun run dev` and `bun run build` do not fall back to
+a CLI's Node.js shebang. The production script also selects Next.js's supported
+Webpack builder. With Bun 1.3.14, the default Turbopack builder emitted
+deployment-base-free
+internal links even though static assets had the configured `basePath`.
+Webpack applies the same Next.js configuration to links and client navigation
+correctly while still running entirely on Bun. The repository and deployment
+workflow install Bun only.
 
 ## Directory structure
 
@@ -237,7 +227,7 @@ Configuration enabled/added to support these demos:
   client when the `[lang]` layout remounts on a locale switch. These scripts
   only matter during the initial SSR pass, so re-rendering them on the client
   (without executing them) is harmless. **It does not occur in a production
-  build (`bun run build && bun run start`) — verified.** It is also unrelated
+  static build (`bun run build`) — verified.** It is also unrelated
   to `reactStrictMode` (verified), and originates inside nextra / next-themes,
   so it cannot be removed without patching `node_modules` (not addressed here
   since it is harmless).

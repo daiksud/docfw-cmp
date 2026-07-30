@@ -1,0 +1,27 @@
+---
+title: アセット配置
+description: Starlight における public、source import、content 相対アセット。
+sidebar:
+  order: 11
+---
+
+Astro では二つの方法を使い分けられます。
+
+- **処理対象の source asset** は `src/` またはコンテンツ近くに置いて MDX から
+  import します。Astro が fingerprint と metadata を付け、対応ラスター画像を
+  最適化できます。画像ページの図は `src/assets/diagram.svg` にあります。
+- **public asset** は `public/` に置き、変更せずコピーします。このサンプルの
+  `public/assets/starlight-demo.svg` は安定したファイル名が必要な用途の例です。
+
+<img
+  src={`${import.meta.env.BASE_URL}assets/starlight-demo.svg`}
+  alt="変換せずコピーされた Starlight の public アセット"
+  width="1200"
+  height="630"
+/>
+
+GitHub Pages のベースパスがあるため、`/assets/file.svg` のようなホストルート
+URL は避けます。import、相対 URL、または Astro の `BASE_URL` を用いれば開発と
+デプロイで同じ場所を解決できます。
+
+実例は [画像の自動最適化](../image-optimization/) にあります。

@@ -1,86 +1,27 @@
 :root {
-  --vp-c-brand-1: #2563eb;
-  --vp-c-brand-2: #3b82f6;
-  --vp-c-brand-3: #60a5fa;
-  --vp-font-family-base:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  --vp-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #bd34fe 30%,
+    #41d1ff
+  );
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    #bd34fe 50%,
+    #47caff 50%
+  );
+  --vp-home-hero-image-filter: blur(44px);
 }
 
-.dark {
-  --vp-c-brand-1: #60a5fa;
-  --vp-c-brand-2: #93c5fd;
-  --vp-c-brand-3: #bfdbfe;
+@media (min-width: 640px) {
+  :root {
+    --vp-home-hero-image-filter: blur(56px);
+  }
 }
 
-.framework-switcher {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  margin-right: auto;
-  margin-left: 8px;
-}
-
-.framework-switcher__label {
-  position: absolute;
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  border: 0;
-  margin: -1px;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.framework-switcher__select {
-  min-width: 96px;
-  height: 32px;
-  padding: 0 8px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  color: var(--vp-c-text-1);
-  background-color: var(--vp-c-bg-soft);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 30px;
-  cursor: pointer;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s;
-}
-
-.framework-switcher__select:hover {
-  border-color: var(--vp-c-brand-1);
-  background-color: var(--vp-c-bg-alt);
-}
-
-.framework-switcher__select:focus-visible {
-  border-color: var(--vp-c-brand-1);
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
-}
-
-/* With a desktop sidebar, VitePress reserves the full sidebar width for the
- * title. Position the sibling control beside the actual title text while
- * keeping it semantically outside the title link. */
 @media (min-width: 960px) {
-  .VPNavBar.has-sidebar .VPNavBarTitle {
-    pointer-events: none;
-  }
-
-  .VPNavBar.has-sidebar .VPNavBarTitle > .title {
-    width: max-content;
-    pointer-events: auto;
-  }
-
-  .VPNavBar.has-sidebar .framework-switcher {
-    position: absolute;
-    top: 16px;
-    left: calc(128px - var(--vp-sidebar-width));
-    margin: 0;
+  :root {
+    --vp-home-hero-image-filter: blur(68px);
   }
 }
 

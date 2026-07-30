@@ -1,0 +1,38 @@
+---
+title: GFM Compatibility (Alerts)
+description: Common GitHub Flavored Markdown works; GitHub alert markers need a dedicated integration or a Fumadocs Callout.
+---
+
+## Result
+
+Fumadocs MDX supports common GFM authoring such as tables,
+strikethrough, autolinks, and task lists. GitHub Alerts are a GitHub-specific
+extension beyond the GFM specification; the baseline used here leaves their
+`[!NOTE]` marker inside a normal blockquote.
+
+## Live GFM elements
+
+| Syntax | Rendered result |
+| --- | --- |
+| Strikethrough | ~~obsolete~~ current |
+| Autolink | https://www.fumadocs.dev/ |
+| Inline code | `bun run build` |
+
+- [x] Static route generated
+- [x] English and Japanese authored
+- [ ] Automatic translation
+
+This is the literal GitHub Alert form in the page source:
+
+> [!NOTE]
+> The content remains readable, but this baseline does not convert the marker
+> into GitHub's colored Alert component.
+
+## Native UI alternative
+
+<Callout title="Fumadocs Callout">
+  Fumadocs UI provides a purpose-built MDX Callout component. It gives authors
+  an accessible, styled notice without pretending that GitHub Alert syntax is
+  natively transformed.
+</Callout>
+

@@ -1,0 +1,28 @@
+---
+title: MDX & MDC
+description: Live Astro component embedding in Starlight MDX and the MDC result.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components'
+import Counter from '../../../../components/Counter.astro'
+
+MDX works without extra project configuration in Starlight. It can import
+Starlight components, Astro components, and components from supported UI
+framework integrations.
+
+<Aside type="tip" title="Rendered from MDX">
+  This callout is Starlight's built-in `Aside` component.
+</Aside>
+
+## Interactive Astro component
+
+The component below ships a small client script and keeps state in the browser:
+
+<Counter label="Clicked" />
+
+## MDC
+
+MDC is Nuxt Content's Markdown Components syntax, such as `::alert`. Starlight
+does not parse MDC. Use MDX, Starlight Markdown directives, or Markdoc instead.

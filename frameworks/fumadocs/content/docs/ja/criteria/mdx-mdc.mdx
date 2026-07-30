@@ -1,0 +1,23 @@
+---
+title: MDX と MDC
+description: MDX と React コンポーネントは標準で、Nuxt MDC パーサーはありません。
+---
+
+## 結果
+
+**MDX は第一級のコンテンツ経路です。** `fumadocs-mdx` が文書を React Server
+Component にコンパイルし、ページが Fumadocs UI のコンポーネントマップを渡します。
+必要な場所だけに対話型クライアントコンポーネントを埋め込めます。
+
+<Counter label="MDX 対話型カウンター" incrementLabel="増やす" />
+
+上のカウンターは `components/mdx.tsx` で登録し、この `.mdx` ファイルから直接呼び出しています。
+
+## MDC の境界
+
+Nuxt Content の MDC 記法は Fumadocs の形式ではありません。独自のコンテンツソースや
+remark 変換を構築することは可能ですが、このサンプルにそのアダプターはありません。
+
+<Callout type="warn" title="分類">
+  MDX は標準のコンテンツ経路、MDC はこの構成では非対応です。
+</Callout>

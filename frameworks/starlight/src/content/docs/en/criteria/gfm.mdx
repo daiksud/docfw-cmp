@@ -1,0 +1,45 @@
+---
+title: GFM Compatibility
+description: Tables, tasks, autolinks, and the GitHub Alerts limitation in Starlight.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components'
+
+Astro's Markdown pipeline supports common GitHub Flavored Markdown features,
+including tables, task lists, strikethrough, and autolinks.
+
+## Core GFM examples
+
+| Feature | Example | Result |
+| --- | --- | --- |
+| Table | This table | Supported |
+| Task list | Checkboxes below | Supported |
+| Autolink | https://starlight.astro.build/ | Supported |
+
+- [x] Render a task list
+- [ ] Keep one task open
+
+This is ~~removed text~~ and the bare URL above is linked automatically.
+
+## GitHub Alerts
+
+The exact GitHub blockquote marker is not styled as an alert by Starlight
+without an additional remark plugin:
+
+> [!NOTE]
+>
+> This is intentionally the raw compatibility test.
+
+Starlight's supported equivalent is the `Aside` component (also available as
+Markdown directive syntax):
+
+<Aside type="note" title="Note">Supplementary context.</Aside>
+<Aside type="tip" title="Tip">A useful shortcut.</Aside>
+<Aside type="note" title="Important">Information readers should not miss.</Aside>
+<Aside type="caution" title="Warning">Something may behave unexpectedly.</Aside>
+<Aside type="danger" title="Caution">An action needs extra care.</Aside>
+
+The visual result is strong, but authoring compatibility with all five GitHub
+Alert markers is therefore **partial**, not native.

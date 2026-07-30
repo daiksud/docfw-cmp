@@ -1,0 +1,24 @@
+---
+title: リポジトリ・ディレクトリの複雑度
+sidebar_position: 130
+description: このサンプルの設定、テーマ、ロケール、plugin、build layer を整理します。
+criteria: repo-complexity
+---
+
+# リポジトリの複雑度
+
+**結果: 中程度。** 基本サイトは小さいが、比較要件により明示的な2 locale build、
+offline search、英日の content tree が加わる。
+
+```mermaid
+flowchart LR
+  Config[docusaurus.config.mjs] --> Core[Docusaurus core]
+  Sidebar[sidebars.mjs] --> Core
+  Docs[docs + i18n] --> Core
+  Theme[src/theme + CSS] --> Core
+  Search[local-search theme] --> Core
+  Core --> Output[build/en + build/ja]
+```
+
+directory の役割は慣例化され文書もあるが、dependency 数と React bundling は
+最小の Markdown generator より多い。

@@ -1,0 +1,22 @@
+---
+title: Repository Complexity
+description: The layered but explicit moving parts of a bilingual static Fumadocs application.
+---
+
+## Result: moderate
+
+The official template is productive, but richer than a single config file:
+
+```mermaid
+flowchart TD
+  Content[MDX + meta.json] --> Mdx[fumadocs-mdx]
+  Mdx --> Loader[fumadocs-core Loader]
+  Loader --> UI[fumadocs-ui layouts]
+  UI --> Next[Next.js static export]
+  Loader --> Search[Static Orama index]
+  CSS[Tailwind + theme tokens] --> UI
+```
+
+For this bilingual Pages deployment, the project adds a dynamic locale route,
+translations, search tokenizer, root redirect, MDX integrations, and mirrored
+content. The boundaries are clear, but they are real maintenance surfaces.

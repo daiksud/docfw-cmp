@@ -24,9 +24,11 @@ This project uses **Bun** for dependency installation and scripts. Its direct
 VitePress/Vue dependencies are `vitepress` `2.0.0-alpha.18` and `vue`
 `^3.5.39`; TypeScript `^7.0.2` is a development dependency. The checked-in
 Bun lockfile resolves those packages for reproducible installs. The Pages
-workflow uses Bun 1.3.14 and Node.js 22.12.0. VitePress v2 officially requires
-Node.js 22 or later; this project declares that requirement in `package.json`
-and pins the minimum supported version in the repository `mise.toml`.
+workflow and every local script use Bun 1.3.14. VitePress v2's upstream runtime
+requirement names Node.js 22 or later, but this comparison deliberately tests
+the CLI through Bun's compatibility runtime. `package.json` declares the Bun
+minimum and every script uses `bun --bun` so the executable's Node.js shebang
+cannot select a different runtime.
 
 The following distinction matters when comparing framework features:
 
@@ -55,9 +57,9 @@ project-level test coverage rather than upstream v2 support declarations.
 
 ## Requirements and local use
 
-Run all commands from this directory. VitePress v2 requires Node.js 22 or
-later, and this project also uses [Bun](https://bun.sh/). From the repository
-root, `mise install` installs the pinned Node.js and Bun versions.
+Run all commands from this directory. This project requires
+[Bun](https://bun.sh/) 1.3.14 or later. From the repository root, `mise
+install` installs the pinned Bun version.
 
 ```sh
 cd frameworks/vitepress
@@ -87,7 +89,8 @@ bun run build
 bun run preview
 ```
 
-The scripts expand to `vitepress build .` and `vitepress preview .`.
+The scripts expand to `bun --bun vitepress build .` and `bun --bun vitepress
+preview .`.
 The build writes the static site to `.vitepress/dist`; the preview server
 normally exposes the same base-aware routes at
 `http://localhost:4173/docfw-cmp/vitepress/`, including `/en/` and `/ja/`.

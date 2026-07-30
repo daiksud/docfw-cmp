@@ -1,0 +1,42 @@
+---
+title: Starlight 比較
+description: ドキュメントフレームワークの機能を実際に評価する、日英対応の Starlight サイトです。
+template: splash
+hero:
+  title: Starlight 比較を輝かせよう
+  tagline: 単なる機能表ではなく、Astro と MDX で構築した日英対応の実動 Starlight サイトです。
+  image:
+    file: ../../../assets/comparison-star.svg
+  actions:
+    - text: 評価項目を見る
+      link: ./criteria/
+      icon: right-arrow
+    - text: 実践評価を読む
+      link: ./assessment/
+      icon: open-book
+      variant: minimal
+sidebar:
+  label: 概要
+  order: 1
+---
+
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="日本語と英語" icon="translate">
+    すべての比較ページを日英で揃え、現在のパスを維持したまま言語を切り替えられます。
+  </Card>
+  <Card title="ローカル検索" icon="magnifier">
+    Pagefind により、生成済みドキュメントサイト内で高速な全文検索を利用できます。
+  </Card>
+  <Card title="テーマ対応" icon="moon">
+    Starlight 標準の外観コントロールで、調整済みのライト・ダーク表示を確認できます。
+  </Card>
+  <Card title="静的配信" icon="rocket">
+    専用のデプロイ用ベースパス以下へ、ディレクトリ形式の HTML を生成します。
+  </Card>
+</CardGrid>
+
+<LinkButton href="./running-locally/" icon="right-arrow" variant="secondary">
+  この Starlight サイトをローカルで動かす
+</LinkButton>

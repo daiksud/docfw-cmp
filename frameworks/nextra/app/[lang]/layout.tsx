@@ -5,7 +5,6 @@ import { getPageMap } from 'nextra/page-map'
 import type { FC, ReactNode } from 'react'
 import { getDictionary } from '../_dictionaries/get-dictionary'
 import { getDirection } from '../_dictionaries/i18n-config'
-import { FrameworkSwitcher } from './_components/framework-switcher'
 import 'nextra-theme-docs/style.css'
 import 'katex/dist/katex.css'
 import '../globals.css'
@@ -39,12 +38,9 @@ const RootLayout: FC<LayoutProps> = async ({ children, params }) => {
   const navbar = (
     <Navbar
       logo={
-        <>
-          <a href="/docfw-cmp/" aria-label="docfw-cmp project hub">
-            <b>docfw-cmp</b>
-          </a>
-          <FrameworkSwitcher label={dictionary.frameworkSwitcher.label} />
-        </>
+        <a href="/docfw-cmp/" aria-label="docfw-cmp project hub">
+          <b>docfw-cmp</b>
+        </a>
       }
       // Keep the literal hub href out of Navbar's basePath-aware Next Link.
       logoLink={false}

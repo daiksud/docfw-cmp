@@ -1,21 +1,246 @@
 #!/usr/bin/env bash
 #MISE description="Build a GitHub Pages-equivalent docfw-cmp static site"
-#MISE depends=["build-nextra", "build-vitepress"]
+#MISE interactive=true
+#MISE quiet=true
 
 set -euo pipefail
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$repo_root"
 
+frameworks=(
+  nextra
+  fumadocs
+  docus
+  nuxt-ui
+  starlight
+  docusaurus
+  vitepress
+)
+
+labels=(
+  Nextra
+  Fumadocs
+  Docus
+  "Nuxt UI"
+  Starlight
+  Docusaurus
+  VitePress
+)
+
+framework_count="${#frameworks[@]}"
+max_jobs="${MISE_JOBS:-4}"
+
+if ! [[ "$max_jobs" =~ ^[1-9][0-9]*$ ]]; then
+  printf 'MISE_JOBS must be a positive integer, received: %s\n' "$max_jobs" >&2
+  exit 2
+fi
+
+if (( max_jobs > framework_count )); then
+  max_jobs="$framework_count"
+fi
+
+build_log_root="$(mktemp -d "${TMPDIR:-/tmp}/docfw-cmp-build.XXXXXX")"
+pids=()
+statuses=()
+started_at=()
+durations=()
+exit_codes=()
+log_files=()
+spinner_frames=('⠋' '⠙' '⠹' '⠸' '⠼' '⠴' '⠦' '⠧' '⠇' '⠏')
+
+for ((index = 0; index < framework_count; index += 1)); do
+  statuses[$index]="queued"
+  started_at[$index]=0
+  durations[$index]=0
+  exit_codes[$index]=0
+  log_files[$index]="$build_log_root/${frameworks[$index]}.log"
+done
+
+stop_running_builds() {
+  local pid
+
+  for pid in "${pids[@]-}"; do
+    if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
+      kill "$pid" 2>/dev/null || true
+    fi
+  done
+}
+
+cleanup_build_logs() {
+  stop_running_builds
+
+  if [[ -d "$build_log_root" \
+    && "$build_log_root" == "${TMPDIR:-/tmp}"/docfw-cmp-build.* ]]; then
+    rm -rf -- "$build_log_root"
+  fi
+}
+
+trap cleanup_build_logs EXIT
+trap 'exit 130' INT TERM
+
+interactive=false
+if [[ -t 1 && "${TERM:-dumb}" != "dumb" ]]; then
+  interactive=true
+fi
+
+next_build=0
+running_builds=0
+completed_builds=0
+rendered_dashboard=false
+spinner_step=0
+
+launch_builds() {
+  local index
+
+  while (( next_build < framework_count && running_builds < max_jobs )); do
+    index="$next_build"
+    statuses[$index]="running"
+    started_at[$index]="$SECONDS"
+
+    ".mise/tasks/build-${frameworks[$index]}" \
+      >"${log_files[$index]}" 2>&1 &
+    pids[$index]=$!
+
+    if [[ "$interactive" == false ]]; then
+      printf '… %-12s building\n' "${labels[$index]}"
+    fi
+
+    next_build=$((next_build + 1))
+    running_builds=$((running_builds + 1))
+  done
+}
+
+collect_finished_builds() {
+  local index pid exit_code duration
+
+  for ((index = 0; index < framework_count; index += 1)); do
+    [[ "${statuses[$index]}" == "running" ]] || continue
+
+    pid="${pids[$index]}"
+    if kill -0 "$pid" 2>/dev/null; then
+      continue
+    fi
+
+    if wait "$pid"; then
+      exit_code=0
+      statuses[$index]="success"
+    else
+      exit_code=$?
+      statuses[$index]="failed"
+    fi
+
+    duration=$((SECONDS - started_at[index]))
+    durations[$index]="$duration"
+    exit_codes[$index]="$exit_code"
+    pids[$index]=''
+    running_builds=$((running_builds - 1))
+    completed_builds=$((completed_builds + 1))
+
+    if [[ "$interactive" == false ]]; then
+      if (( exit_code == 0 )); then
+        printf '✓ %-12s done (%ss)\n' "${labels[$index]}" "$duration"
+      else
+        printf '✗ %-12s failed (%ss)\n' "${labels[$index]}" "$duration" >&2
+      fi
+    fi
+  done
+}
+
+render_dashboard() {
+  local index symbol detail elapsed frame_index
+
+  if [[ "$interactive" != true ]]; then
+    return 0
+  fi
+
+  if [[ "$rendered_dashboard" == true ]]; then
+    printf '\033[%sA' "$framework_count"
+  fi
+
+  for ((index = 0; index < framework_count; index += 1)); do
+    case "${statuses[$index]}" in
+      queued)
+        symbol='·'
+        detail='queued'
+        ;;
+      running)
+        frame_index=$(((spinner_step + index) % ${#spinner_frames[@]}))
+        symbol="${spinner_frames[$frame_index]}"
+        elapsed=$((SECONDS - started_at[index]))
+        detail="building (${elapsed}s)"
+        ;;
+      success)
+        symbol='✓'
+        detail="done (${durations[$index]}s)"
+        ;;
+      failed)
+        symbol='✗'
+        detail="failed (${durations[$index]}s)"
+        ;;
+    esac
+
+    printf '\033[2K\r%s %-12s %s\n' "$symbol" "${labels[$index]}" "$detail"
+  done
+
+  rendered_dashboard=true
+  spinner_step=$((spinner_step + 1))
+}
+
+printf 'Building %s frameworks, up to %s at a time…\n' \
+  "$framework_count" "$max_jobs"
+
+launch_builds
+while (( completed_builds < framework_count )); do
+  render_dashboard
+  sleep 0.1
+  collect_finished_builds
+  launch_builds
+done
+render_dashboard
+
+build_failed=false
+for ((index = 0; index < framework_count; index += 1)); do
+  if [[ "${statuses[$index]}" == "failed" ]]; then
+    build_failed=true
+  fi
+done
+
+if [[ "$build_failed" == true ]]; then
+  for ((index = 0; index < framework_count; index += 1)); do
+    [[ "${statuses[$index]}" == "failed" ]] || continue
+
+    printf '\n%s build log (exit %s):\n' \
+      "${labels[$index]}" "${exit_codes[$index]}" >&2
+    printf '%s\n' '----------------------------------------' >&2
+    cat "${log_files[$index]}" >&2
+  done
+  exit 1
+fi
+
+printf 'Verifying mirrored routes…\n'
 ./scripts/verify-doc-parity
 
 preview_root=".local/pages"
 site_root="$preview_root/docfw-cmp"
 
+printf 'Assembling local Pages preview…\n'
 rm -rf "$preview_root"
-mkdir -p "$site_root/nextra" "$site_root/vitepress"
+mkdir -p \
+  "$site_root/nextra" \
+  "$site_root/fumadocs" \
+  "$site_root/docus" \
+  "$site_root/nuxt-ui" \
+  "$site_root/starlight" \
+  "$site_root/docusaurus" \
+  "$site_root/vitepress"
 cp -R landing/. "$site_root/"
 cp -R frameworks/nextra/out/. "$site_root/nextra/"
+cp -R frameworks/fumadocs/out/. "$site_root/fumadocs/"
+cp -R frameworks/docus/.output/public/. "$site_root/docus/"
+cp -R frameworks/nuxt-ui/.output/public/. "$site_root/nuxt-ui/"
+cp -R frameworks/starlight/dist/. "$site_root/starlight/"
+cp -R frameworks/docusaurus/build/. "$site_root/docusaurus/"
 cp -R frameworks/vitepress/.vitepress/dist/. "$site_root/vitepress/"
 touch "$site_root/.nojekyll"
 
@@ -32,3 +257,5 @@ cat > "$preview_root/index.html" <<'HTML'
   </body>
 </html>
 HTML
+
+printf '✓ Preview ready at http://localhost:3000/docfw-cmp/\n'

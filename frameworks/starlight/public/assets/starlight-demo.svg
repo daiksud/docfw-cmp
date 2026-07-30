@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Starlight docfw-cmp demo</title>
+  <desc id="desc">A purple night sky with a bright star and the Starlight name.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1d0a39"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="40" fill="url(#sky)"/>
+  <circle cx="900" cy="190" r="110" fill="#fff" opacity=".08"/>
+  <path d="m900 70 28 78 82 5-64 51 21 81-67-46-67 46 21-81-64-51 82-5z" fill="#fff"/>
+  <text x="100" y="290" fill="#fff" font-family="system-ui,sans-serif" font-size="90" font-weight="700">Starlight</text>
+  <text x="105" y="375" fill="#eadcff" font-family="system-ui,sans-serif" font-size="42">docfw-cmp</text>
+</svg>

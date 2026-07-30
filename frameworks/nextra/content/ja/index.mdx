@@ -1,40 +1,31 @@
 ---
-title: 概要
+title: Nextra 比較
+description: ドキュメントフレームワークの機能を実際に評価する、日英対応の Nextra サイトです。
 ---
 
-# Nextra
+import { Cards } from 'nextra/components'
 
-本サイトは、ドキュメントフレームワーク比較プロジェクト **docfw-cmp** における Nextra の
-評価チャプターです。[Nextra](https://nextra.site/)（Next.js 上に構築されたドキュメント
-フレームワーク）を、複数のドキュメントフレームワークに横断的に適用される一連の観点に
-沿って評価します。静的なレポートではなく、この稼働中のサイト自体を評価対象の成果物と
-しています。
+# Nextra 比較
 
-## 比較プロジェクトについて
+これは **docfw-cmp / Nextra** の実装です。単なる機能表ではなく、Next.js と MDX
+で構築した日英対応の実動 Nextra サイトです。
 
-比較対象フレームワークおよび観点の一覧は、プロジェクトの比較用READMEである
-[`frameworks/README.md`](https://github.com/daiksud/docfw-cmp/blob/main/frameworks/README.md)
-に定義されています。Nextra のほか、[Fumadocs](https://www.fumadocs.dev/)、
-[Docus](https://docus.dev/)、[Nuxt UI](https://docs-template.nuxt.dev/)、
-[Starlight](https://starlight.astro.build/)、[Docusaurus](https://docusaurus.io/)、
-[VitePress](https://vitepress.dev/) を評価しています。
+<Cards num={3}>
+  <Cards.Card title="評価項目を見る" href="./criteria/" arrow />
+  <Cards.Card title="実践評価を読む" href="./assessment/" arrow />
+  <Cards.Card title="ローカルで動かす" href="./running-locally/" arrow />
+</Cards>
 
-## 本インスタンスについて
+## この実装で確認できること
 
-本 Nextra インスタンスで使用している具体的な技術スタックは、Next.js 16（App Router）、
-TypeScript、パッケージマネージャ兼タスクランナーとしての [Bun](https://bun.sh)、そして
-ローカル検索用の [Pagefind](https://pagefind.app/) です。
+<Cards num={2}>
+  <Cards.Card title="日本語と英語" href="./criteria/i18n/" arrow />
+  <Cards.Card title="ローカル検索" href="./criteria/search/" arrow />
+  <Cards.Card title="テーマ対応" href="./criteria/dark-mode/" arrow />
+  <Cards.Card title="静的配信" href="./criteria/ssg/" arrow />
+</Cards>
 
-## 次に読むもの
-
-ハンズオンでの印象、根拠、メンテナンス状況、選定の指針をまとめた
-[評価](/ja/assessment) も参照してください。
-
-比較の観点に関する詳細は → [`/ja/criteria`](/ja/criteria) を参照してください。GitHub
-Flavored Markdown 互換性、Markdown拡張、MDX/MDC、Mermaid 図、サイドバー自動生成、検索、
-i18n、ダークモード、画像最適化、Static Site Generation、ディレクトリおよびアセット配置、
-リポジトリの複雑度、CSSカスタマイズ、ドキュメントの充実度について、単なる説明にとどまらず
-それぞれ個別ページでの実演とともに扱っています。
-
-依存関係のインストールや、本サイトをご自身で実行する手順については
-[`/ja/running-locally`](/ja/running-locally) を参照してください。
+- **日本語と英語:** 現在のパスを維持したまま切り替えられる、2つの言語ツリーです。
+- **ローカル検索:** Pagefind により、生成済みサイト内で全文検索できます。
+- **テーマ対応:** Nextra のライト・ダーク表示コントロールを確認できます。
+- **静的配信:** 専用のベースパス以下へディレクトリ形式の HTML を出力します。

@@ -1,0 +1,21 @@
+@theme {
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.feature-demo {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  background: var(--ui-bg-muted);
+}
+
+.mermaid-demo {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.mermaid-demo svg {
+  max-width: 100%;
+}

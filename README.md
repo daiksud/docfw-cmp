@@ -11,19 +11,21 @@ that apply the same criteria to each framework.
 | Framework | Foundation | Live sample | Source |
 | --- | --- | --- | --- |
 | [Nextra](https://nextra.site/) | Next.js | [English](https://daiksud.github.io/docfw-cmp/nextra/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/nextra/ja/) | [`frameworks/nextra`](./frameworks/nextra/) |
+| [Fumadocs](https://www.fumadocs.dev/) | Next.js | [English](https://daiksud.github.io/docfw-cmp/fumadocs/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/fumadocs/ja/) | [`frameworks/fumadocs`](./frameworks/fumadocs/) |
+| [Docus](https://docus.dev/) | Nuxt | [English](https://daiksud.github.io/docfw-cmp/docus/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/docus/ja/) | [`frameworks/docus`](./frameworks/docus/) |
+| [Nuxt UI](https://docs-template.nuxt.dev/) | Nuxt | [English](https://daiksud.github.io/docfw-cmp/nuxt-ui/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/nuxt-ui/ja/) | [`frameworks/nuxt-ui`](./frameworks/nuxt-ui/) |
+| [Starlight](https://starlight.astro.build/) | Astro | [English](https://daiksud.github.io/docfw-cmp/starlight/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/starlight/ja/) | [`frameworks/starlight`](./frameworks/starlight/) |
+| [Docusaurus](https://docusaurus.io/) | React | [English](https://daiksud.github.io/docfw-cmp/docusaurus/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/docusaurus/ja/) | [`frameworks/docusaurus`](./frameworks/docusaurus/) |
 | [VitePress](https://vitepress.dev/) | Vue and Vite | [English](https://daiksud.github.io/docfw-cmp/vitepress/en/) / [Japanese](https://daiksud.github.io/docfw-cmp/vitepress/ja/) | [`frameworks/vitepress`](./frameworks/vitepress/) |
 
-Future targets are Fumadocs, Docus, Nuxt UI, Starlight, and Docusaurus. Their
-directories are added as their sample sites are implemented.
-
-Every implemented sample uses `docfw-cmp` as its top-left brand and links that
+Every sample uses `docfw-cmp` as its top-left brand and links that
 brand to the project hub. Each also includes a practical assessment page that
 separates hands-on observations from dated, externally verifiable facts.
 
-Nextra and VitePress intentionally publish the same directory-style route
-set. For example, the corresponding GFM pages are
+All seven samples intentionally publish the same directory-style route set.
+For example, corresponding GFM pages include
 `/docfw-cmp/nextra/en/criteria/gfm/` and
-`/docfw-cmp/vitepress/en/criteria/gfm/`; changing only the framework segment
+`/docfw-cmp/starlight/en/criteria/gfm/`; changing only the framework segment
 switches between implementations while keeping the language and item fixed.
 
 ## Comparison criteria
@@ -52,11 +54,17 @@ deployment conventions, and framework-specific links.
 ## Local development
 
 [mise](https://mise.jdx.dev/) manages the repository tools and task entry
-points. Install the pinned tools first:
+points. Every framework CLI and the local static preview run on Bun. Node.js is
+installed only as the runtime for the pinned
+[Playwright CLI](https://github.com/microsoft/playwright-cli), which is used
+for browser-level verification. Install the pinned tools first:
 
 ```sh
 mise install
 ```
+
+The `mise` post-install hook also installs the matching project-local
+Playwright skill under `.agents/skills/playwright-cli/`.
 
 Register the repository-local [hk](https://github.com/jdx/hk) pre-commit hook:
 
@@ -69,8 +77,14 @@ and never starts a server.
 
 | Command | Purpose |
 | --- | --- |
-| `mise run build` | Build Nextra and VitePress in parallel, then assemble a GitHub Pages-equivalent static tree. |
+| `mise run build` | Build all seven samples in parallel, then assemble a GitHub Pages-equivalent static tree. |
 | `mise run serve` | Serve the existing static tree at `http://localhost:3000/`. |
+
+In an interactive terminal, the build command shows one status spinner per
+framework instead of streaming every framework log. A failed framework's full
+log is printed after the dashboard; CI receives concise line-oriented status
+updates without terminal control characters. Set `MISE_JOBS` to a positive
+integer to change the default concurrency of four.
 
 Run `mise run build` before `mise run serve`, and rebuild after changing site
 sources. Open either of these URLs after starting the server:
@@ -80,6 +94,16 @@ sources. Open either of these URLs after starting the server:
 
 The preview output is generated under `.local/pages/` and is not tracked.
 
+To inspect a running preview in a real browser, use the project-scoped
+Playwright CLI session:
+
+```sh
+mise exec -- playwright-cli open http://localhost:3000/docfw-cmp/docus/en/
+mise exec -- playwright-cli console error
+mise exec -- playwright-cli requests
+mise exec -- playwright-cli close
+```
+
 ## Project layout
 
 ```text
@@ -88,6 +112,11 @@ The preview output is generated under `.local/pages/` and is not tracked.
 ├── .mise/tasks/                  # mise build and serve file tasks
 ├── frameworks/
 │   ├── nextra/                   # Nextra sample application
+│   ├── fumadocs/                 # Fumadocs sample application
+│   ├── docus/                    # Docus sample application
+│   ├── nuxt-ui/                  # Nuxt UI docs-template sample
+│   ├── starlight/                # Starlight sample application
+│   ├── docusaurus/               # Docusaurus sample application
 │   └── vitepress/                # VitePress sample application
 ├── hk.pkl                        # hk pre-commit configuration
 ├── landing/                      # Static project hub

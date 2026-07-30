@@ -9,9 +9,6 @@ const dictionary: Dictionary = {
   dark: 'ダーク',
   light: 'ライト',
   system: 'システム',
-  frameworkSwitcher: {
-    label: 'ドキュメントフレームワークを切り替え'
-  },
   search: {
     placeholder: 'ドキュメントを検索…',
     emptyResult: '検索結果が見つかりませんでした。',

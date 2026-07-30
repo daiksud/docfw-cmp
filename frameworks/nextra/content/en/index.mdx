@@ -1,42 +1,34 @@
 ---
-title: Overview
+title: Nextra comparison
+description: A working bilingual Nextra site used to evaluate documentation-framework capabilities in practice.
 ---
 
-# Nextra
+import { Cards } from 'nextra/components'
 
-This site is the Nextra chapter of **docfw-cmp**, a Document Framework
-Comparison project. It evaluates [Nextra](https://nextra.site/) — a
-documentation framework built on Next.js — against a fixed set of criteria
-applied consistently across several documentation frameworks, using this
-running site as the evaluation artifact rather than a static report.
+# Nextra comparison
 
-## About the comparison
+This is the **docfw-cmp / Nextra** implementation: a working bilingual Nextra
+site built with Next.js and MDX—not a feature checklist alone.
 
-The full list of frameworks and criteria is defined in the project's
-comparison README:
-[`frameworks/README.md`](https://github.com/daiksud/docfw-cmp/blob/main/frameworks/README.md).
-Alongside Nextra, the project evaluates
-[Fumadocs](https://www.fumadocs.dev/), [Docus](https://docus.dev/),
-[Nuxt UI](https://docs-template.nuxt.dev/), [Starlight](https://starlight.astro.build/),
-[Docusaurus](https://docusaurus.io/), and [VitePress](https://vitepress.dev/).
+<Cards num={3}>
+  <Cards.Card title="Explore the criteria" href="./criteria/" arrow />
+  <Cards.Card title="Read the assessment" href="./assessment/" arrow />
+  <Cards.Card title="Run locally" href="./running-locally/" arrow />
+</Cards>
 
-## This instance
+## What this implementation exercises
 
-The concrete stack used for this Nextra instance is Next.js 16 (App Router),
-TypeScript, [Bun](https://bun.sh) as the package manager and task runner, and
-[Pagefind](https://pagefind.app/) for local search.
+<Cards num={2}>
+  <Cards.Card title="English and Japanese" href="./criteria/i18n/" arrow />
+  <Cards.Card title="Local search" href="./criteria/search/" arrow />
+  <Cards.Card title="Theme-ready" href="./criteria/dark-mode/" arrow />
+  <Cards.Card title="Static delivery" href="./criteria/ssg/" arrow />
+</Cards>
 
-## Where to go next
-
-Read the concise [assessment](/en/assessment) for the hands-on impressions,
-evidence, maintenance snapshot, and decision guidance.
-
-See the full criteria write-up → [`/en/criteria`](/en/criteria). It covers
-GitHub Flavored Markdown compatibility, Markdown extensions, MDX/MDC,
-Mermaid diagrams, sidebar generation, search, i18n, dark mode, image
-optimization, static site generation, directory and asset placement,
-repository complexity, CSS customization, and documentation richness — each
-demonstrated on its own page rather than only described in prose.
-
-For steps to install dependencies and run this site yourself, see
-[`/en/running-locally`](/en/running-locally).
+- **English and Japanese:** Authored locale trees keep the current path while
+  switching languages.
+- **Local search:** Pagefind keeps full-text discovery inside the generated
+  site.
+- **Theme-ready:** Nextra provides polished light and dark appearance controls.
+- **Static delivery:** Directory-style HTML is exported beneath an isolated
+  base path.

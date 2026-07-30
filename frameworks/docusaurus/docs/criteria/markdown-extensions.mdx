@@ -1,0 +1,47 @@
+---
+title: Markdown Extensions
+sidebar_position: 20
+description: Docusaurus admonitions, tabs, highlighted code, details, and heading metadata.
+criteria: markdown-extensions
+---
+
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
+# Markdown extensions
+
+**Result: native.** The Docusaurus Markdown/MDX pipeline includes admonitions,
+syntax highlighting, code-line metadata, heading IDs, tabs through theme
+components, and ordinary HTML elements.
+
+:::tip Extension boundary
+Admonitions are parsed by Docusaurus. Tabs below are React components in MDX.
+:::
+
+<Tabs groupId="bun-workflow">
+  <TabItem value="build" label="Bun build" default>
+
+```sh
+bun run build
+```
+
+  </TabItem>
+  <TabItem value="dev" label="Bun development">
+
+```sh
+bun run start
+```
+
+  </TabItem>
+</Tabs>
+
+```js {2} showLineNumbers
+const framework = 'Docusaurus'
+const output = 'build/en'
+console.log({framework, output})
+```
+
+<details>
+  <summary>Native HTML details</summary>
+  The MDX pipeline preserves this interactive disclosure element.
+</details>

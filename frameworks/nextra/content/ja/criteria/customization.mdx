@@ -8,16 +8,22 @@ Nextra と `nextra-theme-docs` は、`--nextra-primary-hue` や `--nextra-primar
 などの CSS カスタムプロパティと、`nextra-` 接頭辞の安定したクラス名を公開しており、
 自前のグローバルスタイルシートから上書きできます。
 
-このプロジェクトはルートレイアウトから `app/globals.css` を読み込んでいます。これにより
-プライマリアクセントカラーを紫に変更し、再利用可能な `.custom-gradient-box` ユーティリティ
-を定義しています:
+このプロジェクトはルートレイアウトから `app/globals.css` を読み込んでいます。サイト全体では
+Nextra 標準の青いアクセントを維持しつつ、このデモ内だけに紫の配色を適用する
+`.custom-gradient-box` ユーティリティを定義しています:
 
 <div className="custom-gradient-box">このボックスは app/globals.css でスタイリングされています</div>
 
 ```css
-:root {
+.custom-gradient-box {
   --nextra-primary-hue: 280deg;
   --nextra-primary-saturation: 90%;
+
+  background: linear-gradient(
+    135deg,
+    hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 40%),
+    #db2777
+  );
 }
 ```
 

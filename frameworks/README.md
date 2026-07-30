@@ -61,32 +61,47 @@ in a matrix (one job per framework), then assembles every framework's static
 output together with the `landing/` hub page into a single site before
 publishing it to GitHub Pages.
 
-Both **[Nextra](./nextra/)** and **[VitePress](./vitepress/)** are built and
-deployed:
+All seven targets are built and deployed:
 
 - **Nextra** — https://daiksud.github.io/docfw-cmp/nextra/ (English at
   [`/en/`](https://daiksud.github.io/docfw-cmp/nextra/en/), Japanese at
   [`/ja/`](https://daiksud.github.io/docfw-cmp/nextra/ja/)); see its
   [static-export deployment details](./nextra/README.md#deployment-github-pages).
+- **Fumadocs** — https://daiksud.github.io/docfw-cmp/fumadocs/ (English at
+  [`/en/`](https://daiksud.github.io/docfw-cmp/fumadocs/en/), Japanese at
+  [`/ja/`](https://daiksud.github.io/docfw-cmp/fumadocs/ja/)).
+- **Docus** — https://daiksud.github.io/docfw-cmp/docus/ (English at
+  [`/en/`](https://daiksud.github.io/docfw-cmp/docus/en/), Japanese at
+  [`/ja/`](https://daiksud.github.io/docfw-cmp/docus/ja/)).
+- **Nuxt UI** — https://daiksud.github.io/docfw-cmp/nuxt-ui/ (English at
+  [`/en/`](https://daiksud.github.io/docfw-cmp/nuxt-ui/en/), Japanese at
+  [`/ja/`](https://daiksud.github.io/docfw-cmp/nuxt-ui/ja/)).
+- **Starlight** — https://daiksud.github.io/docfw-cmp/starlight/ (English at
+  [`/en/`](https://daiksud.github.io/docfw-cmp/starlight/en/), Japanese at
+  [`/ja/`](https://daiksud.github.io/docfw-cmp/starlight/ja/)).
+- **Docusaurus** — https://daiksud.github.io/docfw-cmp/docusaurus/ (English at
+  [`/en/`](https://daiksud.github.io/docfw-cmp/docusaurus/en/), Japanese at
+  [`/ja/`](https://daiksud.github.io/docfw-cmp/docusaurus/ja/)).
 - **VitePress** — https://daiksud.github.io/docfw-cmp/vitepress/ (English at
   [`/en/`](https://daiksud.github.io/docfw-cmp/vitepress/en/), Japanese at
   [`/ja/`](https://daiksud.github.io/docfw-cmp/vitepress/ja/)); see its
   [static-site deployment details](./vitepress/README.md#static-deployment-github-pages).
 
-The other targets above are still placeholder directories; each will get its
-own `https://daiksud.github.io/docfw-cmp/<name>/` entry through the same
-pipeline once built.
-
 ## Local Pages-equivalent preview
 
-The repository-root `mise.toml` pins Bun, Node.js, Python, and hk;
-`.mise/tasks/` contains the executable `build` and `serve` file tasks. Install
-the tools and register the repository's hk hook once:
+The repository-root `mise.toml` pins Bun, hk, Node.js, and Playwright CLI. All
+framework CLIs and the local static preview still run on Bun; Node.js is used
+only by the browser-verification CLI. `.mise/tasks/` contains the executable
+`build` and `serve` file tasks. Install the tools and register the repository's
+hk hook once:
 
 ```sh
 mise install
 mise exec -- hk install --mise
 ```
+
+The `mise install` post-install hook also installs the matching project-local
+Playwright skill under `.agents/skills/playwright-cli/`.
 
 `hk` runs `mise run build` as a read-only pre-commit check; it never starts a
 server. Build the complete static site explicitly with:
@@ -94,6 +109,11 @@ server. Build the complete static site explicitly with:
 ```sh
 mise run build
 ```
+
+Interactive builds show a spinner and elapsed time for each framework while
+keeping successful build logs quiet. Failed framework logs are printed in full.
+The build runs up to four frameworks at once by default; set `MISE_JOBS` to a
+positive integer to override that limit.
 
 Start the Pages-equivalent static server with:
 

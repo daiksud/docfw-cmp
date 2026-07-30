@@ -1,0 +1,55 @@
+---
+title: Assessment
+description: Hands-on Starlight assessment with evidence and dated maintenance facts.
+sidebar:
+  order: 2
+---
+
+This assessment separates **hands-on impressions (subjective)** from evidence
+visible in this repository or in public project records.
+
+## Bottom line
+
+> **Hands-on impression (subjective):** Starlight provided the quickest path
+> in this comparison to a polished, accessible Astro documentation site. Its
+> defaults cover most documentation needs while Astro components provide a
+> clean escape hatch for custom behavior.
+
+## Strengths
+
+- **Evidence:** i18n routing and translated UI, Pagefind search, dark mode,
+  automatic sidebar navigation, a table of contents, Expressive Code, and
+  prerendered HTML are included by Starlight.
+- **Evidence:** MDX can import Astro components, while Astro's island model
+  lets an author add client JavaScript only where interaction needs it.
+- **Hands-on impression (subjective):** The configuration remained compact
+  even after adding bilingual content and a GitHub Pages base path.
+
+## Concerns and trade-offs
+
+- **Evidence:** GitHub-style `[!NOTE]` blockquote alerts are not a native
+  Starlight feature. Starlight has its own Aside component and directive
+  syntax; exact GitHub alert authoring needs a plugin or conversion step.
+- **Evidence:** Mermaid and LaTeX are not both part of the default setup here.
+  This sample adds `mermaid`, `remark-math`, `rehype-katex`, and KaTeX.
+- **Hands-on impression (subjective):** Small CSS changes are straightforward,
+  but structural theme changes require understanding Starlight component
+  overrides and Astro's component model.
+
+## Maintenance snapshot — 2026-07-19
+
+**Evidence:** This sample installs
+[`astro@7.1.1`](https://www.npmjs.com/package/astro/v/7.1.1), published
+2026-07-17, and
+[`@astrojs/starlight@0.41.3`](https://www.npmjs.com/package/@astrojs/starlight/v/0.41.3),
+published 2026-07-03. The
+[Starlight repository](https://github.com/withastro/starlight) and its release
+history show continuing activity. Public activity demonstrates maintenance,
+but cannot guarantee future staffing or release cadence.
+
+## Decision guidance
+
+Choose Starlight when Astro's content-first static output, strong defaults,
+and opt-in interactivity fit the team. Budget explicit integrations when exact
+GitHub Alert syntax, Mermaid, or other non-default Markdown features are
+requirements, and prototype any deep theme override before committing.

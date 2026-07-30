@@ -1,0 +1,27 @@
+---
+interface Props {
+  label?: string
+}
+
+const { label = 'Clicked' } = Astro.props
+---
+
+<button class="demo-counter not-content" type="button" data-demo-counter>
+  {label}: <output>0</output>
+</button>
+
+<script>
+  function initialiseCounters() {
+    document.querySelectorAll<HTMLButtonElement>('[data-demo-counter]').forEach(button => {
+      if (button.dataset.ready === 'true') return
+      button.dataset.ready = 'true'
+      button.addEventListener('click', () => {
+        const output = button.querySelector('output')
+        if (output) output.value = String(Number(output.value) + 1)
+      })
+    })
+  }
+
+  initialiseCounters()
+  document.addEventListener('astro:page-load', initialiseCounters)
+</script>
