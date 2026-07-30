@@ -25,6 +25,8 @@ jobs:
             output: out
           - framework: docus
             output: .output/public
+          - framework: nuxt-ui
+            output: .output/public
           - framework: vitepress
             output: .vitepress/dist
           # Add future frameworks here as they're built, e.g.:

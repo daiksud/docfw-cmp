@@ -9,6 +9,7 @@ frameworks=(
   nextra
   fumadocs
   docus
+  nuxt-ui
   vitepress
 )
 
@@ -16,6 +17,7 @@ default_outputs=(
   frameworks/nextra/out
   frameworks/fumadocs/out
   frameworks/docus/.output/public
+  frameworks/nuxt-ui/.output/public
   frameworks/vitepress/.vitepress/dist
 )
 
@@ -30,14 +32,15 @@ case "$#" in
       "$1"
       "${default_outputs[1]}"
       "${default_outputs[2]}"
+      "${default_outputs[3]}"
       "$2"
     )
     ;;
-  4)
+  5)
     outputs=("$@")
     ;;
   *)
-    printf 'Usage: %s [nextra fumadocs docus vitepress outputs]\n' "$0" >&2
+    printf 'Usage: %s [nextra fumadocs docus nuxt-ui vitepress outputs]\n' "$0" >&2
     exit 2
     ;;
 esac
@@ -81,6 +84,9 @@ source_routes() {
       ;;
     docus)
       tree_source_routes frameworks/docus/content
+      ;;
+    nuxt-ui)
+      tree_source_routes frameworks/nuxt-ui/content
       ;;
     vitepress)
       tree_source_routes frameworks/vitepress/docs
