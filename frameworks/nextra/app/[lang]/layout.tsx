@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 import { Footer, Layout, LocaleSwitch, Navbar } from 'nextra-theme-docs'
-import { Banner, Head, Search } from 'nextra/components'
+import { Head, Search } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import type { FC, ReactNode } from 'react'
 import { getDictionary } from '../_dictionaries/get-dictionary'
 import { getDirection } from '../_dictionaries/i18n-config'
-import { FrameworkSwitcher } from './_components/framework-switcher'
 import 'nextra-theme-docs/style.css'
 import 'katex/dist/katex.css'
 import '../globals.css'
@@ -32,24 +31,8 @@ const RootLayout: FC<LayoutProps> = async ({ children, params }) => {
   const dictionary = await getDictionary(lang)
   const pageMap = await getPageMap(`/${lang}`)
 
-  const banner = (
-    <Banner storageKey="docfw-cmp-nextra-banner">{dictionary.banner}</Banner>
-  )
-
   const navbar = (
-    <Navbar
-      logo={
-        <>
-          <a href="/docfw-cmp/" aria-label="docfw-cmp project hub">
-            <b>docfw-cmp</b>
-          </a>
-          <FrameworkSwitcher label={dictionary.frameworkSwitcher.label} />
-        </>
-      }
-      // Keep the literal hub href out of Navbar's basePath-aware Next Link.
-      logoLink={false}
-      projectLink={docsRepositoryBase}
-    >
+    <Navbar logo={<b>Nextra</b>} projectLink={docsRepositoryBase}>
       <LocaleSwitch />
     </Navbar>
   )
@@ -63,13 +46,10 @@ const RootLayout: FC<LayoutProps> = async ({ children, params }) => {
       <Head />
       <body>
         <Layout
-          banner={banner}
           navbar={navbar}
           footer={footer}
           editLink={dictionary.editPage}
           docsRepositoryBase={docsRepositoryBase}
-          copyPageButton={false}
-          feedback={{ content: null }}
           search={
             <Search
               placeholder={dictionary.search.placeholder}

@@ -6,14 +6,22 @@ title: CSS Customization
 
 Nextra and `nextra-theme-docs` expose CSS custom properties, such as `--nextra-primary-hue` and `--nextra-primary-saturation`, plus stable `nextra-`-prefixed class names that you can override from your own global stylesheet.
 
-This project loads `app/globals.css` from the root layout. It changes the primary accent to purple and defines a reusable `.custom-gradient-box` utility:
+This project loads `app/globals.css` from the root layout. The site keeps
+Nextra's default blue identity, while a reusable `.custom-gradient-box`
+utility scopes an alternate purple palette to this demo only:
 
 <div className="custom-gradient-box">This box is styled by app/globals.css</div>
 
 ```css
-:root {
+.custom-gradient-box {
   --nextra-primary-hue: 280deg;
   --nextra-primary-saturation: 90%;
+
+  background: linear-gradient(
+    135deg,
+    hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) 40%),
+    #db2777
+  );
 }
 ```
 
