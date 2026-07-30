@@ -110,7 +110,9 @@ jobs:
             mkdir -p "_site/$framework"
             cp -r "$root/." "_site/$framework/"
           done < <(find artifacts -name '.docfw-framework' -print0)
-          ./scripts/verify-doc-parity _site/nextra _site/vitepress
+          ./scripts/verify-doc-parity \
+            _site/nextra _site/fumadocs _site/docus _site/nuxt-ui \
+            _site/starlight _site/docusaurus _site/vitepress
           find _site -name '.docfw-framework' -delete
           touch _site/.nojekyll
           find _site -maxdepth 2

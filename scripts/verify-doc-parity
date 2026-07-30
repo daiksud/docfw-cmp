@@ -29,19 +29,6 @@ case "$#" in
   0)
     outputs=("${default_outputs[@]}")
     ;;
-  2)
-    # Preserve the former Nextra/VitePress-only invocation while checking the
-    # other locally built outputs at their defaults.
-    outputs=(
-      "$1"
-      "${default_outputs[1]}"
-      "${default_outputs[2]}"
-      "${default_outputs[3]}"
-      "${default_outputs[4]}"
-      "${default_outputs[5]}"
-      "$2"
-    )
-    ;;
   7)
     outputs=("$@")
     ;;
