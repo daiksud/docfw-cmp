@@ -21,6 +21,8 @@ jobs:
         include:
           - framework: nextra
             output: out
+          - framework: fumadocs
+            output: out
           - framework: vitepress
             output: .vitepress/dist
           # Add future frameworks here as they're built, e.g.:

@@ -1,0 +1,25 @@
+---
+title: Mermaid Diagrams
+description: Mermaid fences transformed by Fumadocs and rendered as static SVG with an officially documented integration.
+---
+
+## Result
+
+Fumadocs does not ship a built-in Mermaid wrapper. Its official guide provides
+`remarkMdxMermaid` and recommends choosing a renderer. This sample uses that
+remark transform with `beautiful-mermaid`; the diagram becomes SVG during the
+static build and needs no Mermaid runtime in the browser.
+
+```mermaid
+flowchart LR
+  MDX[MDX fence] --> Remark[remarkMdxMermaid]
+  Remark --> Component[Mermaid component]
+  Component --> SVG[Static SVG]
+```
+
+## Classification
+
+- Fence transformation: Fumadocs Core plugin
+- Diagram renderer: third-party `beautiful-mermaid`
+- Production result: SVG embedded in statically generated HTML
+

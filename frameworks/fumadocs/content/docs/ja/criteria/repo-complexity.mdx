@@ -1,0 +1,22 @@
+---
+title: リポジトリ・ディレクトリの複雑度
+description: 日英の静的 Fumadocs アプリを構成する層と可視化された部品を評価します。
+---
+
+## 結果: 中程度
+
+公式テンプレートは実用的ですが、1 つの設定ファイルだけより層が多くなります。
+
+```mermaid
+flowchart TD
+  Content[MDX + meta.json] --> Mdx[fumadocs-mdx]
+  Mdx --> Loader[fumadocs-core Loader]
+  Loader --> UI[fumadocs-ui layouts]
+  UI --> Next[Next.js static export]
+  Loader --> Search[Static Orama index]
+  CSS[Tailwind + theme tokens] --> UI
+```
+
+この日英 Pages 配信では、動的な言語ルート、翻訳、検索トークナイザー、
+ルートリダイレクト、MDX 統合、対応する原稿を追加します。
+境界は明確ですが、それぞれが実際の保守面です。

@@ -7,11 +7,13 @@ cd "$repo_root"
 
 frameworks=(
   nextra
+  fumadocs
   vitepress
 )
 
 default_outputs=(
   frameworks/nextra/out
+  frameworks/fumadocs/out
   frameworks/vitepress/.vitepress/dist
 )
 
@@ -20,10 +22,19 @@ case "$#" in
     outputs=("${default_outputs[@]}")
     ;;
   2)
+    # Preserve the former Nextra/VitePress-only invocation while checking the
+    # other locally built output at its default.
+    outputs=(
+      "$1"
+      "${default_outputs[1]}"
+      "$2"
+    )
+    ;;
+  3)
     outputs=("$@")
     ;;
   *)
-    printf 'Usage: %s [nextra vitepress outputs]\n' "$0" >&2
+    printf 'Usage: %s [nextra fumadocs vitepress outputs]\n' "$0" >&2
     exit 2
     ;;
 esac
@@ -61,6 +72,9 @@ source_routes() {
   case "$framework" in
     nextra)
       tree_source_routes frameworks/nextra/content
+      ;;
+    fumadocs)
+      tree_source_routes frameworks/fumadocs/content/docs
       ;;
     vitepress)
       tree_source_routes frameworks/vitepress/docs

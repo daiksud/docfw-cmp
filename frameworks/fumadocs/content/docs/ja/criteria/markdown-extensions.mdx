@@ -1,0 +1,36 @@
+---
+title: Markdown 拡張
+description: Fumadocs MDX のシンタックス強調とパッケージタブ、設定追加した KaTeX 数式です。
+---
+
+## 結果
+
+Fumadocs MDX の既定プリセットは、見出し、検索用構造、画像、コード、
+パッケージインストール用の処理を含みます。このサイトは公式資料に沿って
+`remark-math` と `rehype-katex` も追加しています。
+
+## シンタックス強調
+
+```ts title="route-shape.ts"
+const route = (framework: string, locale: 'en' | 'ja') =>
+  `/docfw-cmp/${framework}/${locale}/`;
+```
+
+## Bun コマンド
+
+```sh
+bun add fumadocs-core
+```
+
+実行可能な例は Bun のみに統一しつつ、Fumadocs のシンタックス強調と
+ドキュメント向けコードブロック処理を確認します。
+
+## 数式
+
+インライン数式: $E = mc^2$
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+
+数式は未設定の中核機能ではなく、追加した統合です。

@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+:root {
+  --color-fd-primary: hsl(264 76% 48%);
+}
+
+.dark {
+  --color-fd-primary: hsl(264 86% 72%);
+}
+
+.demo-panel {
+  margin: 1rem 0;
+  border: 1px solid color-mix(in srgb, var(--color-fd-primary) 35%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--color-fd-primary) 8%, transparent);
+  padding: 1rem;
+}
+
+.demo-panel p {
+  margin: 0 0 0.75rem;
+}
+
+.demo-panel button {
+  border-radius: 0.5rem;
+  background: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+  padding: 0.45rem 0.8rem;
+  font-weight: 600;
+}
+
+.mermaid-diagram {
+  margin: 1rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.mermaid-diagram svg {
+  margin-inline: auto;
+  min-width: 32rem;
+  max-width: 100%;
+}
+
+.mermaid-fallback {
+  overflow-x: auto;
+}
+
+.comparison-result {
+  border-left: 4px solid var(--color-fd-primary);
+  background: color-mix(in srgb, var(--color-fd-primary) 7%, transparent);
+  padding: 0.8rem 1rem;
+}

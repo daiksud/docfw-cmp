@@ -1,0 +1,23 @@
+{
+  "title": "Comparison Criteria",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "gfm",
+    "markdown-extensions",
+    "mdx-mdc",
+    "mermaid",
+    "sidebar-generation",
+    "search",
+    "i18n",
+    "dark-mode",
+    "image-optimization",
+    "asset-placement",
+    "ssg",
+    "docs-directory",
+    "repo-complexity",
+    "customization",
+    "documentation-richness"
+  ]
+}
+

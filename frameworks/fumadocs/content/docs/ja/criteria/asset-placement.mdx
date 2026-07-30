@@ -1,0 +1,27 @@
+---
+title: アセット配置
+description: 同居する MDX アセットと、ベースパス下で安定 URL を持つ public アセットです。
+---
+
+## 同居アセット
+
+次の画像はこの MDX ファイルの隣にある `demo-asset.svg` です。
+Fumadocs MDX の画像プラグインが Next.js ビルドパイプライン経由で解決します。
+
+![Fumadocs の同居アセット](./demo-asset.svg)
+
+## Public アセット
+
+次の画像は `public/assets/fumadocs-demo.svg` にあります。public ファイルは
+安定した名前を保ち、この例では配信時のベースパスを完全に指定します。
+
+<img
+  src="/docfw-cmp/fumadocs/assets/fumadocs-demo.svg"
+  alt="Fumadocs public アセットのデモ"
+  width="720"
+  height="320"
+/>
+
+バンドラーで処理したい原稿固有のアセットは同居、
+変わらない URL や無変換コピーが必要なファイルは `public/` が向いています。
+
