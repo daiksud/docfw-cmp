@@ -8,12 +8,20 @@ cd "$repo_root"
 frameworks=(
   nextra
   fumadocs
+  docus
+  nuxt-ui
+  starlight
+  docusaurus
   vitepress
 )
 
 default_outputs=(
   frameworks/nextra/out
   frameworks/fumadocs/out
+  frameworks/docus/.output/public
+  frameworks/nuxt-ui/.output/public
+  frameworks/starlight/dist
+  frameworks/docusaurus/build
   frameworks/vitepress/.vitepress/dist
 )
 
@@ -21,20 +29,11 @@ case "$#" in
   0)
     outputs=("${default_outputs[@]}")
     ;;
-  2)
-    # Preserve the former Nextra/VitePress-only invocation while checking the
-    # other locally built output at its default.
-    outputs=(
-      "$1"
-      "${default_outputs[1]}"
-      "$2"
-    )
-    ;;
-  3)
+  7)
     outputs=("$@")
     ;;
   *)
-    printf 'Usage: %s [nextra fumadocs vitepress outputs]\n' "$0" >&2
+    printf 'Usage: %s [nextra fumadocs docus nuxt-ui starlight docusaurus vitepress outputs]\n' "$0" >&2
     exit 2
     ;;
 esac
@@ -66,6 +65,22 @@ tree_source_routes() {
   done < <(find "$root/en" "$root/ja" -type f \( -name '*.md' -o -name '*.mdx' \) -print)
 }
 
+prefixed_source_routes() {
+  local root="$1"
+  local locale="$2"
+  local file relative route
+
+  while IFS= read -r file; do
+    relative="${file#"$root"/}"
+    route="$(normalize_source_path "$relative")"
+    if [[ -n "$route" ]]; then
+      printf '%s/%s/\n' "$locale" "$route"
+    else
+      printf '%s/\n' "$locale"
+    fi
+  done < <(find "$root" -type f \( -name '*.md' -o -name '*.mdx' \) -print)
+}
+
 source_routes() {
   local framework="$1"
 
@@ -75,6 +90,21 @@ source_routes() {
       ;;
     fumadocs)
       tree_source_routes frameworks/fumadocs/content/docs
+      ;;
+    docus)
+      tree_source_routes frameworks/docus/content
+      ;;
+    nuxt-ui)
+      tree_source_routes frameworks/nuxt-ui/content
+      ;;
+    starlight)
+      tree_source_routes frameworks/starlight/src/content/docs
+      ;;
+    docusaurus)
+      prefixed_source_routes frameworks/docusaurus/docs en
+      prefixed_source_routes \
+        frameworks/docusaurus/i18n/ja/docusaurus-plugin-content-docs/current \
+        ja
       ;;
     vitepress)
       tree_source_routes frameworks/vitepress/docs

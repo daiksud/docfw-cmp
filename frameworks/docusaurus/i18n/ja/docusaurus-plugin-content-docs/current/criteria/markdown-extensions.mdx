@@ -1,0 +1,46 @@
+---
+title: Markdown 拡張
+sidebar_position: 20
+description: Docusaurus の admonition、タブ、コード強調、details、見出し機能です。
+criteria: markdown-extensions
+---
+
+import Tabs from '@theme/Tabs'
+import TabItem from '@theme/TabItem'
+
+# Markdown 拡張
+
+**結果: 標準。** Docusaurus の Markdown/MDX pipeline は admonition、syntax
+highlight、行メタデータ、見出し ID を含み、テーマコンポーネントでタブも使える。
+
+:::tip 拡張の境界
+Admonition は Docusaurus が parse する。下のタブは MDX 内の React component である。
+:::
+
+<Tabs groupId="bun-workflow">
+  <TabItem value="build" label="Bun ビルド" default>
+
+```sh
+bun run build
+```
+
+  </TabItem>
+  <TabItem value="dev" label="Bun 開発サーバー">
+
+```sh
+bun run start
+```
+
+  </TabItem>
+</Tabs>
+
+```js {2} showLineNumbers
+const framework = 'Docusaurus'
+const output = 'build/ja'
+console.log({framework, output})
+```
+
+<details>
+  <summary>HTML details</summary>
+  MDX pipeline はこの disclosure 要素を保持する。
+</details>

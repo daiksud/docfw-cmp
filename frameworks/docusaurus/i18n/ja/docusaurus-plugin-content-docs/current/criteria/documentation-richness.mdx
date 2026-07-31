@@ -1,0 +1,23 @@
+---
+title: ドキュメントの充実度
+sidebar_position: 150
+description: 公式 guide、型付き API reference、migration note、community resource を評価します。
+criteria: documentation-richness
+---
+
+# ドキュメントの充実度
+
+**結果: 充実（定性的評価）。** Docusaurus は
+[site config](https://docusaurus.io/docs/api/docusaurus-config)、
+[docs plugin](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs)、
+[sidebar](https://docusaurus.io/docs/sidebar)、
+[i18n](https://docusaurus.io/docs/i18n/introduction)、
+[theme config](https://docusaurus.io/docs/api/themes/configuration) について、目的別 guide
+と API reference を保守している。
+
+version 別文書と release post により upgrade 調査を行いやすい。Community resource
+は公式 package と分けて表示され、local search が community dependency である
+今回の評価でも境界が明確である。
+
+文書が豊富でも integration test は必要である。3.10 は v3 最後の minor 系列なので、
+公式の v4 preparation note も読む必要がある。

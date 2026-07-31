@@ -1,0 +1,33 @@
+---
+interface Props {
+  code: string
+  label?: string
+}
+
+const { code, label = 'Mermaid diagram' } = Astro.props
+---
+
+<div class="mermaid-frame not-content" role="img" aria-label={label}>
+  <pre class="mermaid">{code}</pre>
+</div>
+
+<script>
+  import mermaid from 'mermaid'
+
+  async function renderMermaid() {
+    const nodes = Array.from(
+      document.querySelectorAll<HTMLElement>('.mermaid:not([data-processed])')
+    )
+    if (nodes.length === 0) return
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    })
+    await mermaid.run({ nodes })
+  }
+
+  void renderMermaid()
+  document.addEventListener('astro:page-load', () => void renderMermaid())
+</script>

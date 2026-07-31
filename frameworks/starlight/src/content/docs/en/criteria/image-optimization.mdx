@@ -1,0 +1,21 @@
+---
+title: Image Optimization
+description: Astro asset handling as used from Starlight MDX.
+sidebar:
+  order: 10
+---
+
+import { Image } from 'astro:assets'
+import buildDiagram from '../../../../assets/diagram.svg'
+
+Starlight inherits Astro's asset pipeline. Imported local images provide
+dimensions and can use Astro's `Image` component; supported raster inputs can
+be resized and converted at build time for static deployment.
+
+<Image src={buildDiagram} alt="MDX content flows through Starlight to static HTML" />
+
+This live asset is SVG, so Astro preserves it as vector content instead of
+pretending to perform raster conversion. Remote images require explicit
+configuration, and files in `public/` are copied as-is rather than optimized.
+
+See [Asset Placement](../asset-placement/) for both source strategies.

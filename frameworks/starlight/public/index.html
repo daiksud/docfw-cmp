@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0; url=./en/" />
+    <title>Starlight</title>
+    <script>
+      (() => {
+        const languages = navigator.languages?.length
+          ? navigator.languages
+          : [navigator.language || '']
+        const locale = languages.some(language => /^ja/i.test(language))
+          ? 'ja'
+          : 'en'
+        location.replace(`./${locale}/`)
+      })()
+    </script>
+  </head>
+  <body>
+    <p>
+      Choose a language: <a href="./en/">English</a> /
+      <a href="./ja/" lang="ja">日本語</a>
+    </p>
+  </body>
+</html>

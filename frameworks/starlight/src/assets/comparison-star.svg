@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+  <title id="title">A radiant Starlight comparison star</title>
+  <desc id="desc">A dimensional five-point star glowing with violet, gold, and coral light.</desc>
+  <defs>
+    <linearGradient id="face" x1="80" y1="65" x2="320" y2="332" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff4a8"/>
+      <stop offset=".28" stop-color="#ffb85c"/>
+      <stop offset=".62" stop-color="#b56cff"/>
+      <stop offset="1" stop-color="#6734c7"/>
+    </linearGradient>
+    <linearGradient id="left" x1="62" y1="110" x2="199" y2="325" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f98779"/>
+      <stop offset="1" stop-color="#7029b8"/>
+    </linearGradient>
+    <linearGradient id="right" x1="338" y1="112" x2="201" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#8c3ed1"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#d8b4fe" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#2b0b50" flood-opacity=".42"/>
+    </filter>
+  </defs>
+  <circle cx="200" cy="205" r="175" fill="url(#glow)"/>
+  <g filter="url(#shadow)">
+    <path fill="url(#face)" d="m200 45 37.8 105.4 111.8 3.4-88.4 68.7 31.3 107.4-92.5-63-92.5 63 31.3-107.4-88.4-68.7 111.8-3.4z"/>
+    <path fill="url(#left)" d="m200 45-37.8 105.4-101.8 3.4 138.8 47.9z" opacity=".78"/>
+    <path fill="url(#right)" d="m200 45 .8 156.7 148.8-47.9-111.8-3.4z" opacity=".72"/>
+    <path fill="#fff7c2" d="m200 45 .8 156.7-38.6-51.3z" opacity=".72"/>
+    <path fill="#57219b" d="m60.4 153.8 138.8 47.9-60.4 20.8z" opacity=".54"/>
+    <path fill="#a743d2" d="m107.5 329.9 91.7-128.2.8 65.2z" opacity=".7"/>
+    <path fill="#7a2bb4" d="m292.5 329.9-91.7-128.2-.8 65.2z" opacity=".72"/>
+    <path fill="#fff" d="m188 87 5.2-15 5.1 15 15 5.2-15 5.1-5.1 15-5.2-15-15-5.1z" opacity=".86"/>
+  </g>
+</svg>

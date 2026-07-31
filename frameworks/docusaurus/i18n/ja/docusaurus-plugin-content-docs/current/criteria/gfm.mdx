@@ -1,0 +1,29 @@
+---
+title: GFM互換性（Alerts）
+sidebar_position: 10
+description: GFM の表、タスク、打ち消し線、自動リンクと GitHub Alerts の境界です。
+criteria: gfm
+---
+
+# GFM 互換性
+
+**結果: 部分的に標準対応。** Docusaurus では表、タスクリスト、打ち消し線、
+自動リンクなど一般的な GitHub Flavored Markdown が使える。
+
+| 構文 | 表示結果 |
+| --- | --- |
+| `~~削除~~` | ~~削除~~ |
+| bare URL | https://docusaurus.io |
+
+- [x] 静的ルートを生成した
+- [ ] 外部検索サービスが必須（必須ではない）
+
+GitHub の `[!NOTE]` blockquote は、Docusaurus が文書化する admonition API ではない。
+Docusaurus では次の container を使う。
+
+:::note Docusaurus 標準の admonition
+この囲みは GitHub Alert ではなく `:::note` で記述している。
+:::
+
+GitHub とサイトで Markdown を同じ見た目にする必要がある場合、記法の統一または
+remark plugin が必要になる。

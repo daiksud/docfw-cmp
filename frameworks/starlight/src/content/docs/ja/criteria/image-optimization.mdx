@@ -1,0 +1,20 @@
+---
+title: 画像の自動最適化
+description: Starlight MDX から利用する Astro のアセット処理。
+sidebar:
+  order: 10
+---
+
+import { Image } from 'astro:assets'
+import buildDiagram from '../../../../assets/diagram.svg'
+
+Starlight は Astro のアセットパイプラインを継承します。ローカル画像を import
+すると寸法を取得でき、Astro の `Image` コンポーネントを利用できます。対応する
+ラスター入力は静的ビルド時にリサイズ・形式変換できます。
+
+<Image src={buildDiagram} alt="MDX コンテンツが Starlight を経て静的 HTML になる流れ" />
+
+この実例は SVG なので、ラスター変換を装うのではなくベクターのまま保持されます。
+リモート画像には明示設定が必要で、`public/` のファイルは最適化せずコピーされます。
+
+二つの配置方法は [アセット配置](../asset-placement/) を参照してください。

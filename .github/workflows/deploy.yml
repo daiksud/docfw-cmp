@@ -23,15 +23,16 @@ jobs:
             output: out
           - framework: fumadocs
             output: out
+          - framework: docus
+            output: .output/public
+          - framework: nuxt-ui
+            output: .output/public
+          - framework: starlight
+            output: dist
+          - framework: docusaurus
+            output: build
           - framework: vitepress
             output: .vitepress/dist
-          # Add future frameworks here as they're built, e.g.:
-          # - framework: fumadocs
-          #   output: out
-          # - framework: docusaurus
-          #   output: build
-          # - framework: vitepress
-          #   output: .vitepress/dist
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -109,7 +110,9 @@ jobs:
             mkdir -p "_site/$framework"
             cp -r "$root/." "_site/$framework/"
           done < <(find artifacts -name '.docfw-framework' -print0)
-          ./scripts/verify-doc-parity _site/nextra _site/vitepress
+          ./scripts/verify-doc-parity \
+            _site/nextra _site/fumadocs _site/docus _site/nuxt-ui \
+            _site/starlight _site/docusaurus _site/vitepress
           find _site -name '.docfw-framework' -delete
           touch _site/.nojekyll
           find _site -maxdepth 2

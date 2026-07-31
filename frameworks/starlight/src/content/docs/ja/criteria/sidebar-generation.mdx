@@ -1,0 +1,15 @@
+---
+title: サイドバー自動生成
+description: Starlight のファイルベース自動ナビゲーション。
+sidebar:
+  order: 6
+---
+
+このサイトのサイドバーは `src/content/docs/` から自動生成されます。Starlight
+はファイルツリーと各ページの `title` を使い、`sidebar.order`、
+`sidebar.label`、`sidebar.hidden` frontmatter で別のリンク一覧を保守せずに
+表示を調整できます。
+
+このページ自体が実動テストです。`sidebar.order` が「比較の観点」内の位置を
+決め、並行する `en/` と `ja/` のツリーが各言語で同じナビゲーション構造を
+作ります。右側の目次はレベル 2・3 の見出しから生成されます。

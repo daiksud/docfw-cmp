@@ -1,0 +1,26 @@
+---
+title: Static Site Generation
+sidebar_position: 110
+description: Locale 別の prerendered HTML、静的検索 index、React hydration の境界です。
+criteria: ssg
+---
+
+# Static Site Generation
+
+**結果: 標準。** `docusaurus build` は各文書を directory-style HTML に render し、
+JavaScript、CSS、asset、search index を出力する。本番環境で application server は
+動かない。
+
+```mermaid
+flowchart TD
+  EN[English MDX] --> ENBuild[build --locale en]
+  JA[Japanese MDX] --> JABuild[build --locale ja]
+  ENBuild --> ENOut[build/en]
+  JABuild --> JAOut[build/ja]
+  ENOut --> Host[Static host]
+  JAOut --> Host
+```
+
+本文と見出しは初期 HTML に含まれる。その後 React app を hydrate し、navigation、
+search、theme control、MDX component を動かす。静的生成ではあるが zero-JavaScript
+site ではない。
