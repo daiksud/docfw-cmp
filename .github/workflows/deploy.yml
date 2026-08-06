@@ -3,20 +3,21 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - framework: nextra
@@ -59,10 +60,10 @@ jobs:
         run: bun run build
 
       - name: Tag artifact with framework name
-        # Makes each artifact self-describing so the deploy job can discover
+        # Makes each artifact self-describing so the assemble job can discover
         # which framework it belongs to regardless of how download-artifact
-        # lays out the downloaded directories (see deploy job's "Assemble
-        # site" step for details).
+        # lays out the downloaded directories (see the assemble job's
+        # "Assemble site" step for details).
         working-directory: frameworks/${{ matrix.framework }}
         run: printf '%s' "${{ matrix.framework }}" > "${{ matrix.output }}/.docfw-framework"
 
@@ -76,12 +77,11 @@ jobs:
           # (e.g. .htaccess); this action excludes them by default.
           include-hidden-files: true
 
-  deploy:
+  assemble:
+    name: Assemble and verify Pages
     needs: build
+    if: ${{ always() }}
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -101,7 +101,7 @@ jobs:
           # into "artifacts/" but nests 2+ matched artifacts under
           # "artifacts/<artifact-name>/" - so we can't assume a fixed
           # directory shape here. Instead, each framework's artifact is
-          # self-describing (see build job's "Tag artifact with framework
+          # self-describing (see the build job's "Tag artifact with framework
           # name" step): discover framework roots by locating that marker
           # file wherever it landed.
           while IFS= read -r -d '' marker; do
@@ -115,20 +115,46 @@ jobs:
             _site/starlight _site/docusaurus _site/vitepress
           find _site -name '.docfw-framework' -delete
           touch _site/.nojekyll
-          find _site -maxdepth 2
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: _site
           # v4+ excludes dotfiles by default; _site/.nojekyll (created in the
           # "Assemble site" step above) must be preserved so GitHub Pages
           # skips Jekyll processing and serves `_next/`/`_pagefind/` as-is.
           include-hidden-files: true
 
+  verify-pages:
+    name: Verify Pages build
+    needs: [build, assemble]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require successful build and assembly
+        env:
+          BUILD_RESULT: ${{ needs.build.result }}
+          ASSEMBLE_RESULT: ${{ needs.assemble.result }}
+        run: |
+          test "$BUILD_RESULT" = success
+          test "$ASSEMBLE_RESULT" = success
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify-pages
+    if: >-
+      ${{ needs.verify-pages.result == 'success' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+          github.ref == 'refs/heads/main' }}
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

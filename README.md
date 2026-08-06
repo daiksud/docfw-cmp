@@ -88,6 +88,26 @@ sources. Open either of these URLs after starting the server:
 
 The preview output is generated under `.local/pages/` and is not tracked.
 
+## Dependency updates
+
+Each framework is pinned to Bun 1.3.14 and commits its text `bun.lock` file.
+Dependabot version-update pull requests are configured for all framework
+directories and should update the manifest and lockfile together.
+
+Dependabot does not currently create Bun security updates. If a security pull
+request changes a `package.json` without its `bun.lock`, update the lockfile on
+the pull request branch with the pinned Bun version:
+
+```sh
+cd frameworks/<framework>
+mise exec -- bun install --lockfile-only --ignore-scripts
+mise exec -- bun install --frozen-lockfile --ignore-scripts
+bun run build
+```
+
+Commit the resulting lockfile without using `@dependabot recreate`, then wait
+for the required `Verify Pages build` check before merging.
+
 ## Project layout
 
 ```text
